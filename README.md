@@ -114,6 +114,15 @@ A mode picker opens at the start: Train a muscle, Activities, Yoga, Bath yoga, M
 - **Full lab** shows everything.
 - Reopen the picker any time with ◎ Modes.
 
+### 🧘 Teaching method (all lessons)
+Every lesson uses yoga teaching methods to make it easier to follow:
+- **Position:** each lesson says the start position. When the body changes position, the cue says so (⬇ down to the floor, ⬆ up off the floor, ↻ change position on the floor). The ready time is 4 s longer for a change. "Next" also shows the next position.
+- **Breath with movement:** breathe in to rise or open, breathe out to lower, fold or twist. Yoga flows keep their own breath cues.
+- **Watch first, then follow:** the first move shows one rep before you join in.
+- **One focus:** each move names one main muscle to feel.
+- **Pause and notice:** between moves, notice the muscle that just worked.
+- **Safety:** if anything hurts, make the move smaller.
+
 ### 🏛 Classical physique
 Train the muscles that classical artists carved. Choose a statue, then a stage.
 

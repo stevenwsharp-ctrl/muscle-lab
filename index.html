@@ -1840,15 +1840,74 @@ function isAsym(m){return m.K.some(k=>Object.keys(k.P).some(x=>(MIRNEG.has(x)&&M
 const mirCap=t=>t.replace(/\b(left|right|Left|Right)\b/g,w=>({left:'right',right:'left',Left:'Right',Right:'Left'})[w]);
 function moveSide(m){if(m.side)return m.side;const nm=m.name||'';if(/\(left\)|\bleft (arm|leg|hand|side)\b/i.test(nm))return'L';if(/\(right\)|\bright (arm|leg|hand|side)\b/i.test(nm))return'R';
  let vl=0,vr=0;for(const k of m.keyList||[]){const S=k[0];if((S!=='L'&&S!=='R')||k[1]!=='.')continue;let lo=1e9,hi=-1e9;for(const q of m.K||[]){const v=q.P[k]||0;lo=Math.min(lo,v);hi=Math.max(hi,v);}if(S==='L')vl+=hi-lo;else vr+=hi-lo;}return vr>vl*1.2?'R':'L';}
+/* =========================================================
+   TEACHING LAYER (yoga teaching methods for every lesson)
+   1. Say the body position. Say each change of position (to the floor, up to standing).
+   2. Link the breath to the movement: breathe in to rise or open, breathe out to lower, fold or twist.
+   3. Watch first, then follow. One focus for each move. Pause and notice between moves.
+   4. Make it smaller if it hurts.
+   ========================================================= */
+const POSN={stand:{s:'standing',h:'Stand tall. Feet hip-width apart, weight even on both feet.'},
+ hinge:{s:'standing, bent forward',h:'Stand with the feet hip-width apart. Bend the knees a little and hinge forward from the hips. Keep the back long and flat.'},
+ chair:{s:'sitting on a chair',h:'Sit on a chair. Feet flat on the floor, spine tall.'},
+ seat:{s:'sitting on the floor',h:'Sit on the floor, on a mat or a folded blanket. Sit tall on the sit bones.'},
+ tub:{s:'sitting in the bath',h:'Sit in the bath with the back supported.'},
+ kneel:{s:'kneeling',h:'Kneel on a mat. Knees under the hips, spine tall.'},
+ fours:{s:'on the hands and knees',h:'Put the hands under the shoulders and the knees under the hips. Spread the fingers.'},
+ plank:{s:'in a plank (push-up position)',h:'Hands under the shoulders, legs long behind you. The body makes one line from the head to the heels.'},
+ back:{s:'lying on your back',h:'Lie on your back on a mat. The back of the head rests on the floor.'},
+ front:{s:'lying face down',h:'Lie face down on a mat. The forehead or the chin rests on the floor.'},
+ side:{s:'lying on your side',h:'Lie on your side on a mat. Stack the hips and the shoulders. Rest the head on the lower arm.'},
+ crawl:{s:'on the hands and feet',h:'Put the hands and the feet on the floor.'},
+ hang:{s:'hanging from a bar',h:'Hold the bar with both hands. Hang with long arms.'}};
+const POSFLOOR=new Set(['seat','kneel','fours','plank','back','front','side','crawl']),POSUP=new Set(['stand','hinge']);
+function posOf(m){if(m._pos)return m._pos;let r='other';try{prep(m);
+ if(/^ygtub/.test(m.key||'')||(m.yk&&YOGA[m.yk]&&YOGA[m.yk].set==='bath'))r='tub';else if(m.anchor==='bar')r='hang';else if(m.anchor==='free')r='other';else{
+  const W=solve(m,m.K[0].t);const y=n=>W[n].p[1];const h=y('head'),pv=y('pelvis'),hd=Math.min(y('Lhand'),y('Rhand')),sh=Math.min(y('Lshin'),y('Rshin'));
+  const P=m.K[0].P,pit=P['root.pitch']||0,rol=P['root.roll']||0;
+  if(pv>=75)r=pit>=25?'hinge':'stand';
+  else if(pv>=45&&h>=100&&sh>=35)r='chair';
+  else if(Math.abs(rol)>=60)r='side';
+  else if(h<=30)r=pit>=45?'front':'back';
+  else if(hd<=12&&sh<=12&&pv>=35)r='fours';
+  else if(hd<=12&&pv>=35&&pit>=55)r='plank';
+  else if(pv<=40&&h>=60)r='seat';
+  else if(sh<=12&&pv>=55)r='kneel';
+  else if(m.anchor==='floor')r='crawl';}}catch(_){}
+ m._pos=r;return r;}
+function posChange(a,b){const B=POSN[b];if(!B||a===b)return null;
+ if(!a||a==='other'||!POSN[a])return{cap:`Start position: ${B.s}. ${B.h}`,cue:`Start ${B.s}`};
+ if(POSUP.has(a)&&POSFLOOR.has(b))return{cap:`⬇ Change position: come down to the floor, ${B.s}. ${B.h}`,cue:`⬇ Down to the floor · ${B.s}`};
+ if(POSFLOOR.has(a)&&POSUP.has(b))return{cap:`⬆ Change position: come up off the floor. Go slowly, through the hands and knees. ${B.h}`,cue:`⬆ Up off the floor · ${B.s}`};
+ if(POSFLOOR.has(a)&&POSFLOOR.has(b))return{cap:`↻ Stay on the floor. Change position: ${B.s}. ${B.h}`,cue:`↻ On the floor · ${B.s}`};
+ return{cap:`↻ Change position: ${B.s}. ${B.h}`,cue:`↻ Now ${B.s}`};}
+const BRRX=/\b(breath|breathe|breathes|breathing|inhale|exhale)\b/i;
+function riseScore(W,P){const y=n=>W[n].p[1];const tw=Math.abs(P['chest.t']||0)+Math.abs(P['spine.t']||0)+Math.abs(P['spine.s']||0)+Math.abs(P['chest.s']||0);
+ return y('head')+.6*(y('Lhand')+y('Rhand'))/2-.5*tw;}
+// breath for each key of a move: 'in' (rise, open), 'out' (lower, fold, twist), 'hold', or null
+function breathKeys(m){if(m._brk&&m._brkK===m.K)return m._brk;const out=m.K.map(()=>null);
+ try{if(m.dur>=2.5){const sc=m.K.map(k=>riseScore(solve(m,k.t),k.P));
+  const n=m.K.length,dir=j=>{const d=sc[j]-sc[j-1];return d>4?'in':d<-4?'out':null;},skip=j=>!!(m.K[j].br||BRRX.test(m.K[j].cap||'')||/PULSE|One more gentle squeeze/.test(m.K[j].cap||''));let used=false;
+  for(let j=1;j<n;j++){if(used){used=false;continue;}if(skip(j))continue;const d=dir(j);
+   if(d){out[j]=d;continue;}
+   const nx=j+1<n?dir(j+1):null;if(nx&&!skip(j+1)){out[j]=nx;used=true;continue;} // a pause that announces the next move: cue the breath for that move
+   out[j]=out[j-1]==='hold'?null:'hold';}}}catch(_){}
+ m._brk=out;m._brkK=m.K;return out;}
+const BRTXT={in:'Breathe in. ',out:'Breathe out. ',hold:'Keep breathing. '};
+function focusOf(m){const id=(m.work||[])[0];const d=id&&MDEFK[id];if(!d)return null;const t=d.short||d.name;return /^[A-Z][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t;}
 function buildPlanEx(T,plan,title){
- const parts=(CF!=='all'&&!plan.noCF&&MUSK[T+'L'])?plan.blocks.map(b=>Object.assign({},b,{m:tempoMove(b.m,T,CF)})):plan.blocks;parts.forEach(b=>prep(b.m));const RPb=b=>b.reps||REPS,RDb=b=>b.ready!=null?b.ready:READY;const bd=parts.map(b=>RDb(b)+RPb(b)*b.m.dur);const total=bd.reduce((a,b)=>a+b,0);
+ const parts=((CF!=='all'&&!plan.noCF&&MUSK[T+'L'])?plan.blocks.map(b=>Object.assign({},b,{m:tempoMove(b.m,T,CF)})):plan.blocks).map(b=>Object.assign({},b));parts.forEach(b=>prep(b.m));
+ parts.forEach((b,i)=>{b._pos=posOf(b.m);b._chg=posChange(i?parts[i-1]._pos:null,b._pos);const base=b.ready!=null?b.ready:READY;b._rd=base+(i===0?2:0)+(b._chg&&i>0?4:0);});
+ const RPb=b=>b.reps||REPS,RDb=b=>b._rd;const bd=parts.map(b=>RDb(b)+RPb(b)*b.m.dur);const total=bd.reduce((a,b)=>a+b,0);
  const ks=new Set();parts.forEach(b=>b.m.keyList.forEach(k=>{ks.add(k);Object.keys(mirP({[k]:1})).forEach(x=>ks.add(x));}));const KL=[...ks];const full=P0=>{const P={};for(const kk of KL)P[kk]=P0[kk]||0;return P;};
  let off=0;const K=[],blocks=[];
  parts.forEach((b,i)=>{const m=b.m;const pre=(parts.length>1?`${i+1}/${parts.length} · ${b.label} — `:'')+`${m.name} (${m.src}). `;
-  K.push({t:off,P:full(m.K[0].P),cap:pre+(b.ready?'Move into the start.':'Get ready.'),cue:(b.ready?'Next: ':'Get ready: ')+m.name,rep:0,bi:i});
-  const asym=isAsym(m);const s0=moveSide(m);for(let r=0;r<RPb(b);r++){const base=off+(RDb(b)+r*m.dur)/total;const mr=asym&&r%2===1&&!m.oneSide;const sd=asym?((mr?(s0==='L'?'R':'L'):s0)==='L'?' · left side':' · right side'):'';for(const k of m.K)K.push({t:base+k.t*m.dur/total,P:full(mr?mirP(k.P):k.P),cap:pre+(mr?mirCap(k.cap):k.cap),cue:mr?mirCap(k.cap):k.cap,rep:r+1,bi:i,sd,br:k.br});}
-  blocks.push({reps:RPb(b),t0:off,t1:off+bd[i]/total,r1:off+RDb(b)/total,ws:new Set(m.work),ss:new Set(m.stab.filter(x=>!m.work.includes(x))),i,name:m.name,src:m.src,dose:m.dose,label:b.label});off+=bd[i]/total;});
- blocks.forEach((b,i)=>b.next=blocks[i+1]?blocks[i+1].name:null);
+  const fc=focusOf(m),pf=i?focusOf(parts[i-1].m):null,bk=breathKeys(m);
+  const teach=(b._chg?b._chg.cap+' ':'')+(i===0?'Watch the figure for one rep, then join in. Breathe in as you rise or open; breathe out as you lower, fold or twist. If anything hurts, make the move smaller. ':(pf?`Pause. Notice the ${pf}. `:''))+(fc?`Focus: ${fc}. `:'');
+  K.push({t:off,P:full(m.K[0].P),cap:pre+teach+(b.ready?'Move into the start.':'Get ready.'),cue:(b._chg&&i>0?b._chg.cue+' · ':'')+(b.ready?'Next: ':'Get ready: ')+m.name,rep:0,bi:i});
+  const asym=isAsym(m);const s0=moveSide(m);for(let r=0;r<RPb(b);r++){const base=off+(RDb(b)+r*m.dur)/total;const mr=asym&&r%2===1&&!m.oneSide;const sd=asym?((mr?(s0==='L'?'R':'L'):s0)==='L'?' · left side':' · right side'):'';m.K.forEach((k,j)=>{const bt=r===0||bk[j]!=='hold'?(BRTXT[bk[j]]||''):'';const c0=mr?mirCap(k.cap):k.cap;K.push({t:base+k.t*m.dur/total,P:full(mr?mirP(k.P):k.P),cap:pre+bt+c0,cue:bt+c0,rep:r+1,bi:i,sd,br:k.br});});}
+  blocks.push({pos:b._pos,posCue:i>0&&b._chg?b._chg.cue:null,reps:RPb(b),t0:off,t1:off+bd[i]/total,r1:off+RDb(b)/total,ws:new Set(m.work),ss:new Set(m.stab.filter(x=>!m.work.includes(x))),i,name:m.name,src:m.src,dose:m.dose,label:b.label});off+=bd[i]/total;});
+ blocks.forEach((b,i)=>{const n=blocks[i+1];b.next=n?n.name+(n.posCue?` (${POSN[n.pos].s})`:''):null;});
  const work=[...new Set(parts.flatMap(b=>b.m.work))],stab=[...new Set(parts.flatMap(b=>b.m.stab))].filter(x=>!work.includes(x));
  const z=REG2ZOOM[plan.R.reg]||'shoulder';
  return{id:'coach',name:title,icon:'🎯',dur:total,anchor:parts.some(b=>b.m.anchor==='floor')?'floor':'ground',view:[22,8],props:[],K,keyList:KL,work,stab,workSet:new Set(work),stabSet:new Set(stab),blocks,
@@ -4072,8 +4131,10 @@ function buildZTabs(){const t=$('zTabs');t.innerHTML='';const ord=[...ex.focus,.
  for(const r of ord){const b=document.createElement('button');b.className='b'+(r===zReg?' on':'');b.textContent=REG[r].name;b.onclick=()=>{zReg=r;TRACE.ids=[];buildZTabs();};t.appendChild(b);}}
 const $=id=>document.getElementById(id);
 function setSweep(v){sweep=v;const b=$('sweep');if(b)b.classList.toggle('on',v);if(ex)ex._sw=null;}
+function teachSingle(e){if(e._taught||e.blocks||!e.K||!e.K.length)return;e._taught=1;try{const bk=breathKeys(e);e.K.forEach((k,j)=>{if(bk[j])k.cap=BRTXT[bk[j]]+k.cap;});
+ const p=posOf(e);if(POSN[p]&&p!=='stand')e.K[0].cap=`Start position: ${POSN[p].s}. `+e.K[0].cap;}catch(_){}}
 function selectEx(e){
- capAt=0;capNext='';ex=e;prep(ex);document.body.classList.toggle('xpl',!!ex.explore);setTimeout(renderCounter,0);phase=0;sel=null;hover=null;document.body.classList.remove('movesOpen');
+ capAt=0;capNext='';ex=e;prep(ex);teachSingle(ex);document.body.classList.toggle('xpl',!!ex.explore);setTimeout(renderCounter,0);phase=0;sel=null;hover=null;document.body.classList.remove('movesOpen');
  document.querySelectorAll('.ex').forEach(b=>b.classList.toggle('on',b.dataset.id===ex.id));
  cam.yaw=ex.view[0];cam.pitch=ex.view[1];cam.zoom=1;fitCamera();
  zReg=ex.focus[0];buildZTabs();TRK.L=[];TRK.R=[];COMTRAIL.length=0;TRACE.ids=[];$('surfG').style.display=ex.id==='run'?'flex':'none';
@@ -4097,7 +4158,7 @@ function updateUI(){
  const IP=interp(ex,phase);
  if(ex.blocks){const b=ex.blocks[IP._bi!=null?IP._bi:0]||ex.blocks[0];const n=ex.blocks.length;
   const t=(n>1?`Block ${b.i+1} of ${n} · ${b.label} · `:'')+b.name;if($('capT').textContent!==t)$('capT').textContent=t;
-  let cue=IP._cue||'';if(!IP._rep){const s_=Math.max(1,Math.ceil((b.r1-phase)*ex.dur/Math.max(speed,.01)));cue='Get ready: '+b.name+' … '+s_;}
+  let cue=IP._cue||'';if(!IP._rep){const s_=Math.max(1,Math.ceil((b.r1-phase)*ex.dur/Math.max(speed,.01)));cue=(b.posCue?b.posCue+' · ':'')+'Get ready: '+b.name+' … '+s_;}
   setCap(cue);
   const x=`<span class="rp">${IP._rep?(b.reps>1?'Rep '+IP._rep+' of '+b.reps:'')+(IP._sd||''):'Get ready'}</span><span>${b.src}</span><span>Dose: ${b.dose}</span>${b.next?`<span>Next: ${b.next}</span>`:''}`;
   if($('capX').innerHTML!==x)$('capX').innerHTML=x;$('capP').style.width=clamp((phase-b.t0)/(b.t1-b.t0),0,1)*100+'%';if(!document.body.classList.contains('follow')){document.body.classList.add('follow');layoutCam();}}
