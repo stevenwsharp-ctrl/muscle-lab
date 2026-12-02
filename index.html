@@ -122,6 +122,11 @@ body:not(.phone) #viewTools{right:auto;left:172px}body:not(.phone) #colorKey{rig
 #colorKey .kh{display:flex;align-items:center;margin-bottom:6px}#colorKey .kh b{font-size:15px;color:#7ef9ff}#colorKey .kh button{margin-left:auto;background:none;border:0;color:#cbd5e1;font-size:16px;cursor:pointer}
 #colorKey .kr{display:flex;align-items:flex-start;gap:8px;margin:5px 0;cursor:default}#colorKey .kr[data-st]{cursor:pointer}#colorKey .sw{flex:0 0 22px;height:12px;border-radius:6px;margin-top:4px}#colorKey .dot2{flex:0 0 12px;height:12px;border-radius:50%}
 body.phone #viewTools{top:max(8px,env(safe-area-inset-top));right:10px}body.phone #viewTools button{font-size:13.5px;padding:9px 11px}body.phone #colorKey{top:62px;right:8px;font-size:14.5px}
+@media (min-width:1000px){body:not(.phone):has(#coach:not([hidden])) #bot,body:not(.phone):has(#coach:not([hidden])) #cap{left:calc(438px + (100% - 762px)/2)!important;width:min(980px,calc(100% - 770px))!important}}
+#capS{font-size:12.5px;color:#c7d2fe;line-height:1.4;margin-top:4px;max-width:760px;margin-left:auto;margin-right:auto}#capS:empty{display:none}#capS b{color:#fde68a}
+body.phone #capS{font-size:12px}
+#bVoice.on,#bRange.on{background:rgba(94,224,255,.2);color:var(--acc)}
+.newg{border:1px solid rgba(94,224,255,.35);background:rgba(94,224,255,.08);border-radius:12px;padding:10px 12px;margin:8px 0 10px;font-size:13px;line-height:1.45}.newg ol{margin:4px 0 6px 18px;padding:0}.newg .row2{display:flex;gap:6px;flex-wrap:wrap}
 #capX{display:none;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px;font-size:11.5px;color:var(--dim)}
 #capX span{padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.06)}#capX .rp{background:rgba(94,224,255,.18);color:var(--acc);font-weight:700}
 #capPW{display:none;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}#capP{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ee0ff,#ff4fd8)}
@@ -314,7 +319,7 @@ body:not(.phone) #tText{display:none}
 #mvNav.nvOff,body.pick #mvNav,body.listOpen #mvNav,body.movesOpen #mvNav,body.yoga #mvNav{display:none}
 #nvMid{flex:1;min-width:0;text-align:center;line-height:1.25}#nvName{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6faff}
 #nvSub{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mvNav .b{min-height:40px;white-space:nowrap}#nvNext{font-weight:800}
-body.phone #readTag.on{display:none}body.phone #capX span:not(.rp){display:none}body.phone #cap .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.phone #readTag.on{display:none}body.phone #capX span:not(.rp):not(.nx){display:none}body.phone #cap .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.phone #mvNav{left:6px;right:6px;width:auto;transform:none;border-radius:12px;padding:6px}
 body.phone #mvNav .b{min-height:50px;font-size:17px;padding:8px 14px}body.phone #nvName{font-size:15.5px}body.phone #nvSub{font-size:12.5px}
 </style>
@@ -363,7 +368,7 @@ body.phone #mvNav .b{min-height:50px;font-size:17px;padding:8px 14px}body.phone 
   <div class="grp" style="margin:8px 0;flex-wrap:wrap"><button class="b cg on" data-g="wake">Wake it up (underactive)</button><button class="b cg" data-g="calm">Calm it down (overactive)</button></div>
   <div id="cOut"></div>
 </div>
-<div id="cap" class="panel"><div class="t" id="capT"></div><div class="c" id="capC"></div><div id="readTag">📖 Slowed down so you can read · tap the caption to pause</div><div id="capX"></div><div id="ctr"></div><div class="prog" id="capPW"><i id="capP"></i></div></div>
+<div id="cap" class="panel"><div class="t" id="capT"></div><div class="c" id="capC"></div><div id="capS"></div><div id="readTag">📖 Slowed down so you can read · tap the caption to pause</div><div id="capX"></div><div id="ctr"></div><div class="prog" id="capPW"><i id="capP"></i></div></div>
 
 <div id="right" class="panel">
   <div class="rph"><button class="b" id="rBack">◀ Main menu</button><button class="b" id="rX" aria-label="Close">✕ Close</button></div>
@@ -385,7 +390,7 @@ body.phone #mvNav .b{min-height:50px;font-size:17px;padding:8px 14px}body.phone 
 </div>
 
 <div id="bot" class="panel">
-  <button class="b" id="play">❚❚ Pause</button>
+  <button class="b" id="play">❚❚ Pause</button><button class="b" id="bVoice" title="Voice: read the cues aloud">🔈 Voice</button><button class="b" id="bDetail" title="Instruction detail">📖 Simple</button><button class="b" id="bRange" title="Range of motion">↕ Full range</button>
   <button class="b ph" id="pMoves">▦ Activities</button><button class="b ph" id="pCoach">🎯 Coach</button>
   <button class="b pm" id="step">Step ▸</button>
   <input type="range" class="pm" id="tl" min="0" max="1000" value="0" aria-label="Timeline">
@@ -765,15 +770,18 @@ const EX=[
 })();
 
 function expand(p){const o={};for(const k in p)if(k.startsWith('B.')){o['L.'+k.slice(2)]=p[k];o['R.'+k.slice(2)]=p[k];}for(const k in p)if(!k.startsWith('B.'))o[k]=p[k];return o;}
-function interp(ex,t){
+function interp(ex,t){const P=interp0(ex,t);if(!EASYR||!ex.K||ex.explore)return P;
+ let P0=null;if(ex.blocks){if(!P._rep)return P;ex._b0=ex._b0||{};P0=ex._b0[P._bi]||(ex._b0[P._bi]=(ex.K.find(k=>k.bi===P._bi&&k.rep===0)||ex.K[0]).P);}else P0=ex.K[0].P;
+ for(const k in P){if(k[0]==='_'||k==='root.y')continue;const v=P[k],v0=P0[k]||0;if(typeof v==='number')P[k]=v0+(v-v0)*.6;}return P;}
+function interp0(ex,t){
  const K=ex.K,n=K.length;let i=0;for(let j=0;j<n;j++)if(K[j].t<=t)i=j;
  const a=K[i],b=K[(i+1)%n];const t1=(i+1<n)?b.t:1;
  if(ex.cr){const u=clamp((t-a.t)/((t1-a.t)||1),0,1);const k0=K[(i-1+n)%n].P,k1=a.P,k2=b.P,k3=K[(i+2)%n].P;const P={};
   for(const k of ex.keyList){const p0=k0[k]||0,p1=k1[k]||0,p2=k2[k]||0,p3=k3[k]||0;P[k]=.5*(2*p1+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u);}
-  P._cap=a.cap;P._cue=a.cue;P._rep=a.rep;P._bi=a.bi;P._sd=a.sd;P._br=a.br;P._u=u;P._seg=t1-a.t;{const v=u<.5||b.ok==null?a:b;P._ok=v.ok;P._okl=v.okl;P._okA=a.ok;}return P;}
+  P._cap=a.cap;P._cue=a.cue;P._sc=a.sc;P._why=a.why;P._tip=a.tip;P._rep=a.rep;P._bi=a.bi;P._sd=a.sd;P._br=a.br;P._u=u;P._seg=t1-a.t;{const v=u<.5||b.ok==null?a:b;P._ok=v.ok;P._okl=v.okl;P._okA=a.ok;}return P;}
  let u=clamp((t-a.t)/((t1-a.t)||1),0,1);const e=u*u*(3-2*u);
  const P={};for(const k of ex.keyList){const va=a.P[k]||0,vb=b.P[k]||0;P[k]=va+(vb-va)*e;}
- P._cap=a.cap;P._cue=a.cue;P._rep=a.rep;P._bi=a.bi;P._sd=a.sd;P._br=a.br;P._u=u;P._seg=t1-a.t;{const v=u<.5||b.ok==null?a:b;P._ok=v.ok;P._okl=v.okl;P._okA=a.ok;}return P;
+ P._cap=a.cap;P._cue=a.cue;P._sc=a.sc;P._why=a.why;P._tip=a.tip;P._rep=a.rep;P._bi=a.bi;P._sd=a.sd;P._br=a.br;P._u=u;P._seg=t1-a.t;{const v=u<.5||b.ok==null?a:b;P._ok=v.ok;P._okl=v.okl;P._okA=a.ok;}return P;
 }
 // push-up: find body tilt so hands and toes both touch the floor; keep hands from sliding
 function pitchSolve(P){let lo=10,hi=89.5,W;
@@ -1847,6 +1855,47 @@ function moveSide(m){if(m.side)return m.side;const nm=m.name||'';if(/\(left\)|\b
    3. Watch first, then follow. One focus for each move. Pause and notice between moves.
    4. Make it smaller if it hurts.
    ========================================================= */
+// ---------- NOVICE LAYER: short cues, tips, checks, voice, smaller range ----------
+let DETAIL='simple',VOICE=false,EASYR=false;try{DETAIL=localStorage.getItem('ml_detail')||'simple';EASYR=localStorage.getItem('ml_easy')==='1';}catch(_){}
+// check (common mistake and fix) and think (an outcome cue) for common moves
+const CHECK={clContra:['Stand like a statue at ease.','Keep the standing knee soft, not locked back.'],clVacuum:[null,'If you feel dizzy, breathe normally and stop.'],
+ clSuitcase:['Reach the weight down your leg.','Bend only to the side, not forward. Keep the chest open.'],clLatRaise:['Push the weights out to the walls.','If the shoulders lift to the ears, use a lighter weight.'],
+ clSerratus:['Push the wall away.','Keep the elbows straight. Only the shoulder blades move.'],clPushup:['Push the floor away.','If the hips sag, put the hands on a bench or the knees on the floor.'],
+ push:['Push the floor away.','If the hips sag, put the hands on a bench or the knees on the floor.'],
+ clSplitSquat:['Push the floor away with the front foot.','The front knee points over the 2nd toe, not in.'],clWoodchop:['Chop down across the body, like with an axe.','Turn from the hips and the chest, not only the arms.'],
+ clDiscus:['Throw the discus far across the field.','Start slow. The hips lead, the arm follows.'],clVitruvian:['Touch the edge of a big circle.','Keep the ribs down when the arms go up.'],
+ clGoblet:['Push the floor away to stand up.','If the heels lift, put the feet a little wider and sit back.'],clHalo:['Draw a slow circle around the head.','If the low back arches, squeeze the glutes and use the lighter weight.'],
+ clPress:['Push the weights up to the ceiling.','If the low back arches, squeeze the glutes and bring the ribs down.'],clRow:['Pull the elbows to your back pockets.','The back stays flat. If it rounds, bend the knees more.'],
+ clFarmer:['Stand tall like a column.','Do not lean to one side.'],fbSwing:['Snap the hips forward. The weight floats up.','The hips do the work, not the arms. If the back rounds, stop.'],
+ fbHinge:['Push the hips back to close a door behind you.','The back stays long. If it rounds, bend the knees more or make the move smaller.'],fbCalf:['Push the floor down through the big toe.','Go up and down slowly. Hold a wall for balance.'],
+ deadBug:['Press the low back into the floor.','If the low back lifts off the floor, make the reach smaller.'],sideLift:[null,'The top hip stays stacked. Do not roll back.'],clam:[null,'The hips stay stacked. Do not roll back.'],
+ fbPlank:['Make one straight line, like a board.','If the hips sag, put the knees down.'],fbBirdDog:['Keep a cup of tea balanced on the low back.','The hips stay level. Move slowly.'],
+ squat:['Push the floor away to stand up.','The knees follow the toes. If the heels lift, do not go so low.'],wallAngel:['Slide the arms up the wall.','If the low back arches off the wall, bend the knees more.'],
+ row:['Pull the elbows to your back pockets.','The back stays flat. If it rounds, bend the knees more.'],press:['Push the weight up to the ceiling.','If the low back arches, squeeze the glutes.'],
+ sidelunge:['Sit back into one hip, like into a chair.','The bent knee points over the toes.'],fbHollow:['Make a long banana shape.','If the low back lifts off the floor, bend the knees.']};
+function checkTip(m,k0){const c=CHECK[k0]||CHECK[(m.key||m.id||'').replace(/^mv_/,'')];if(!c)return'';return(c[0]?`Think: ${c[0]} `:'')+(c[1]?`Check: ${c[1]}`:'');}
+const TAGSHORT=[[/^🌿 SLOW AND SMOOTH: about 3 s each way\.\s*/,'Slow, 3 s each way. '],[/^🐢 SLOW 3-COUNT · ECCENTRIC: [^.]*\.\s*/,'Slow, 3 s. '],[/^⬆ CONCENTRIC:\s*/,''],
+ [/^⏸ HOLD 4 s · ISOMETRIC: [^.]*\.\s*/,'Hold 4 s. '],[/^🌱 PULSE (\d) of 3 · squeeze the ([^.]*?) gently for 3 s[^.]*\.\s*(Feel it switch on\.)?\s*/,'Squeeze the $2 gently, 3 s ($1 of 3). '],
+ [/^🌬 HOLD THE STRETCH 6 s: [^.]*\.\s*/,'Hold the stretch 6 s. '],[/^⏸ PAUSE 1\.5 s [^.]*\.\s*/,'Pause 1.5 s, no bounce. ']];
+const BRSHORT={'Breathe in for ease, or out for power. ':'Breathe in (ease) or out (power). ','Breathe out for ease, or in for power. ':'Breathe out (ease) or in (power). '};
+function plainWords(t){return t.replace(/\s*\((eccentric|concentric|isometric|eccentric for the [^)]*)\)/gi,'').replace(/\beccentric\b/gi,'lowering').replace(/\bconcentric\b/gi,'lifting').replace(/\bisometric\b/gi,'holding');}
+let MUSRX=null;function musRx(){if(MUSRX)return MUSRX;const w=new Set(['deltoid','deltoids','delts','trapezius','glute','glutes','gluteus','quads','quad','hamstrings','obliques','oblique','abs','pecs','lats','serratus','rhomboids','rhomboid','triceps','biceps','erectors','erector','QL','TVA','calves','calf','adductors','core','muscles','muscle']);
+ try{for(const id in MDEFK){const d=MDEFK[id];for(const n of[d.name,d.short])if(n)n.toLowerCase().split(/[\s(),]+/).filter(x=>x.length>4).forEach(x=>w.add(x));}}catch(_){}
+ ['right','left','front','back','upper','lower','middle','minor','major','long','short','longus','brevis','head','lateral','medial','anterior','posterior','superior','inferior','muscle'].forEach(x=>w.delete(x));
+ MUSRX=new RegExp('\\b('+[...w].map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','i');return MUSRX;}
+function plainSent(x){const i=x.indexOf(':');if(i>0&&i<28&&musRx().test(x.slice(i+1)))return x.slice(0,i).trim()+'.';return x;}
+function sentSplit(t){const m=t.match(/[^.!?]+[.!?]+(\s+|$)|[^.!?]+$/g);return m?m.map(x=>x.trim()).filter(Boolean):[];}
+// split one caption into a short cue (breath + action + tempo) and the rest (why)
+function splitCue(c){c=(c||'').trim();let br='',tag='';for(const k in BRSHORT)if(c.startsWith(k)){br=BRSHORT[k];c=c.slice(k.length);}
+ for(const b of['Breathe out as you turn. ','Keep breathing. '])if(c.startsWith(b)){br=b;c=c.slice(b.length);}
+ for(const[rx,r]of TAGSHORT){const m=c.match(rx);if(m){tag=m[0].replace(rx,r);c=c.slice(m[0].length);break;}}
+ const ss=sentSplit(c);let first=plainSent(ss.shift()||'');if(first.length<14&&ss.length&&!musRx().test(ss[0]))first+=' '+plainSent(ss.shift());
+ return{sc:(br+plainWords(first)+(tag?' '+tag:'')).replace(/\s+/g,' ').trim(),why:ss.join(' ')};}
+function effortTip(e){if(e==null)return'';return e<=.2?'Effort: very easy, about 15%. ':e<=.4?'Effort: easy. You can talk in full sentences. ':e<=.75?'Effort: hard but steady. You can talk in short sentences. ':'Effort: strong, with good form. Rest between sets. ';}
+function teachPlan(e){if(!e.blocks||e._tp)return;e._tp=1;const eff=effortTip(e.effort);
+ e.K.forEach(k=>{if(k.rep===0){if(eff&&k.tip!=null&&!k.tip.includes('Effort:'))k.tip=k.tip+' '+eff;}});}
+function fmtTip(t){return(t||'').replace(/(Think:|Check:|Effort:|Start position:|Breath:)/g,'<b>$1</b>');}
+function speakTxt(t){if(!VOICE||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s.,:;()'%/-]/gu,' ').replace(/\s+/g,' ').trim());u.rate=1;speechSynthesis.speak(u);}catch(_){}}
 const POSN={stand:{s:'standing',h:'Stand tall. Feet hip-width apart, weight even on both feet.'},
  hinge:{s:'standing, bent forward',h:'Stand with the feet hip-width apart. Bend the knees a little and hinge forward from the hips. Keep the back long and flat.'},
  chair:{s:'sitting on a chair',h:'Sit on a chair. Feet flat on the floor, spine tall.'},
@@ -1906,8 +1955,9 @@ function buildPlanEx(T,plan,title){
  parts.forEach((b,i)=>{const m=b.m;const pre=(parts.length>1?`${i+1}/${parts.length} · ${b.label} — `:'')+`${m.name} (${m.src}). `;
   const fc=focusOf(m),pf=i?focusOf(parts[i-1].m):null,bk=breathKeys(m);
   const teach=(b._chg?b._chg.cap+' ':'')+(i===0?'Watch the figure for one rep, then join in. '+(bk.some(x=>x==='in'||x==='out')?BRINTRO:'')+'If anything hurts, make the move smaller. ':(pf?`Pause. Notice the ${pf}. `:'')+(bk.some(x=>x==='in'||x==='out')?'Breath: try ease or power. ':''))+(fc?`Focus: ${fc}. `:'');
-  K.push({t:off,P:full(m.K[0].P),cap:pre+teach+(b.ready?'Move into the start.':'Get ready.'),cue:(b._chg&&i>0?b._chg.cue+' · ':'')+(b.ready?'Next: ':'Get ready: ')+m.name,rep:0,bi:i});
-  const asym=isAsym(m);const s0=moveSide(m);for(let r=0;r<RPb(b);r++){const base=off+(RDb(b)+r*m.dur)/total;const mr=asym&&r%2===1&&!m.oneSide;const sd=asym?((mr?(s0==='L'?'R':'L'):s0)==='L'?' · left side':' · right side'):'';m.K.forEach((k,j)=>{const bt=r===0||bk[j]!=='hold'?(BRTXT[bk[j]]||''):'';const c0=mr?mirCap(k.cap):k.cap;K.push({t:base+k.t*m.dur/total,P:full(mr?mirP(k.P):k.P),cap:pre+bt+c0,cue:bt+c0,rep:r+1,bi:i,sd,br:k.br});});}
+  K.push({t:off,P:full(m.K[0].P),cap:pre+teach+(b.ready?'Move into the start.':'Get ready.'),cue:(b._chg&&i>0?b._chg.cue+' · ':'')+(b.ready?'Next: ':'Get ready: ')+m.name,rep:0,bi:i,
+   tip:((b._chg?b._chg.cap+' ':'')+(i===0?'Watch the figure for one rep, then join in. '+(bk.some(x=>x==='in'||x==='out')?'Breath: try EASE (breathe in to rise, out to lower) or POWER (breathe out on the effort). ':'')+'If anything hurts, make the move smaller (↕). ':'')+checkTip(m,b.k)).trim()});
+  const asym=isAsym(m);const s0=moveSide(m);for(let r=0;r<RPb(b);r++){const base=off+(RDb(b)+r*m.dur)/total;const mr=asym&&r%2===1&&!m.oneSide;const sd=asym?((mr?(s0==='L'?'R':'L'):s0)==='L'?' · left side':' · right side'):'';m.K.forEach((k,j)=>{const bt=r===0||bk[j]!=='hold'?(BRTXT[bk[j]]||''):'';const c0=mr?mirCap(k.cap):k.cap;const sp=splitCue(bt+c0);K.push({t:base+k.t*m.dur/total,P:full(mr?mirP(k.P):k.P),cap:pre+bt+c0,cue:bt+c0,sc:sp.sc,why:sp.why,rep:r+1,bi:i,sd,br:k.br});});}
   blocks.push({pos:b._pos,posCue:i>0&&b._chg?b._chg.cue:null,reps:RPb(b),t0:off,t1:off+bd[i]/total,r1:off+RDb(b)/total,ws:new Set(m.work),ss:new Set(m.stab.filter(x=>!m.work.includes(x))),i,name:m.name,src:m.src,dose:m.dose,label:b.label});off+=bd[i]/total;});
  blocks.forEach((b,i)=>{const n=blocks[i+1];b.next=n?n.name+(n.posCue?` (${POSN[n.pos].s})`:''):null;});
  const work=[...new Set(parts.flatMap(b=>b.m.work))],stab=[...new Set(parts.flatMap(b=>b.m.stab))].filter(x=>!work.includes(x));
@@ -2994,6 +3044,8 @@ let RF=1,RFT=1;
 function readFactor(){if(!READ||!ex||!ex.K||ex.yoga||ex.explore){RF=1;return 1;}const sp=capSpans(ex);const x=sp.find(v=>phase>=v.t0&&phase<v.t1);if(!x){RF=1;return 1;}
  const real=(x.t1-x.t0)*ex.dur/Math.max(speed,.05);RFT=clamp(real/x.need,.25,1);RF+=(RFT-RF)*.08;return RF;}
 let capShown='',capAt=0,capNext='';
+let lastSay='',subShown='';function setSub(t){if(t===subShown)return;subShown=t;const el=$('capS');if(el)el.innerHTML=fmtTip(t);}
+function checkTipB(ex,bi){const k=ex.K.find(k=>k.bi===bi&&k.rep===0);const t=(k&&k.tip)||'';const m=t.match(/(Think:.*|Check:.*)$/);return m?m[1]:'';}
 function setCap(t){const el=$('capC');if(t===capShown)return;const now=performance.now()/1000;
  if(READ&&capShown&&now-capAt<Math.min(needSec(capShown)*.55,5)&&playing){capNext=t;return;}
  capShown=t;capAt=now;capNext='';el.textContent=t;el.classList.remove('fadeIn');void el.offsetWidth;el.classList.add('fadeIn');}
@@ -3442,11 +3494,16 @@ function setSimple(v){SIMPLE=!!v;try{localStorage.setItem('ml_simple',SIMPLE?'1'
  const sb=$('tSimple');if(sb)sb.textContent=SIMPLE?'🔬 Full lab':'✨ Simple';document.querySelectorAll('[data-sv]').forEach(b=>b.classList.toggle('on',(b.dataset.sv==='1')===SIMPLE));layoutCam();fitCamera();}
 function openModes(){let el=$('modePick');if(!el){el=document.createElement('div');el.id='modePick';document.body.appendChild(el);}
  let show=true;try{show=localStorage.getItem('ml_mp')!=='0';}catch(_){}
+ let newOn=true;try{newOn=localStorage.getItem('ml_new')!=='0';}catch(_){}
  el.innerHTML=`<div class="mpc"><div class="mph"><div><div class="mpt">Muscle Lab</div><div class="mps">What do you want to do?</div></div><button class="b" id="mpX" aria-label="Close">✕</button></div>
+ ${newOn?`<div class="newg"><b>New here? 3 steps</b><ol><li>Choose what you want to do below, or press <b>Start easy</b>.</li><li>Press ▶ and copy the figure. Read the big line, or turn on <b>🔊 Voice</b> and listen.</li><li>Too hard? Tap <b>↕ Smaller</b> or a slower speed (🐢). If anything hurts, stop.</li></ol>
+ <div class="row2"><button class="b on" id="ngGo">▶ Start easy (5 min, standing)</button><button class="b" id="ngVoice">🔊 Turn on Voice</button><button class="b" id="ngX">Hide this</button></div></div>`:''}
  <div class="mpg">`+MODES.map(([k,ic,n,d])=>`<button class="mpb" data-md="${k}"><span class="mpi">${ic}</span><b>${n}</b><span>${d}</span></button>`).join('')+`</div>
  <div class="mpf"><span>View:</span><button class="b${SIMPLE?' on':''}" data-sv="1">✨ Simple</button><button class="b${SIMPLE?'':' on'}" data-sv="0">🔬 Full lab</button>
  <label><input type="checkbox" id="mpShow" ${show?'checked':''}> Show this at the start</label></div></div>`;
- el.hidden=false;$('mpX').onclick=()=>{el.hidden=true;};el.onclick=e=>{if(e.target===el)el.hidden=true;};
+ el.hidden=false;$('mpX').onclick=()=>{el.hidden=true;};
+ if(newOn){$('ngGo').onclick=()=>{el.hidden=true;try{enterYoga('cls');clsPlay('vitru',0);}catch(_){}};$('ngVoice').onclick=()=>{if(!VOICE)$('bVoice').click();$('ngVoice').textContent='🔊 Voice is on';};
+  $('ngX').onclick=()=>{try{localStorage.setItem('ml_new','0');}catch(_){}el.querySelector('.newg').remove();};}el.onclick=e=>{if(e.target===el)el.hidden=true;};
  el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>setSimple(b.dataset.sv==='1'));$('mpShow').onchange=e=>{try{localStorage.setItem('ml_mp',e.target.checked?'1':'0');}catch(_){}};
  el.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{el.hidden=true;goMode(b.dataset.md);});}
 function goMode(k){const B=document.body.classList;$('actMenu').hidden=true;if($('modePick'))$('modePick').hidden=true;
@@ -4133,10 +4190,11 @@ function buildZTabs(){const t=$('zTabs');t.innerHTML='';const ord=[...ex.focus,.
  for(const r of ord){const b=document.createElement('button');b.className='b'+(r===zReg?' on':'');b.textContent=REG[r].name;b.onclick=()=>{zReg=r;TRACE.ids=[];buildZTabs();};t.appendChild(b);}}
 const $=id=>document.getElementById(id);
 function setSweep(v){sweep=v;const b=$('sweep');if(b)b.classList.toggle('on',v);if(ex)ex._sw=null;}
-function teachSingle(e){if(e._taught||e.blocks||!e.K||!e.K.length)return;e._taught=1;try{const bk=breathKeys(e);e.K.forEach((k,j)=>{if(bk[j])k.cap=BRTXT[bk[j]]+k.cap;});
+function teachSingle(e){if(e._taught||e.blocks||!e.K||!e.K.length)return;e._taught=1;try{const bk=breathKeys(e);e.K.forEach((k,j)=>{if(bk[j])k.cap=BRTXT[bk[j]]+k.cap;const sp=splitCue(k.cap);k.sc=sp.sc;k.why=sp.why;});
+ {const p0=posOf(e);const ct=checkTip(e);e.K.forEach(k=>k.tip=((POSN[p0]?`Start position: ${POSN[p0].s}. `:'')+ct).trim());}
  const p=posOf(e);if(bk.some(x=>x==='in'||x==='out'))e.K[0].cap=BRINTRO+e.K[0].cap;if(POSN[p]&&p!=='stand')e.K[0].cap=`Start position: ${POSN[p].s}. `+e.K[0].cap;}catch(_){}}
 function selectEx(e){
- capAt=0;capNext='';ex=e;prep(ex);teachSingle(ex);document.body.classList.toggle('xpl',!!ex.explore);setTimeout(renderCounter,0);phase=0;sel=null;hover=null;document.body.classList.remove('movesOpen');
+ capAt=0;capNext='';ex=e;prep(ex);teachSingle(ex);teachPlan(ex);lastSay='';document.body.classList.toggle('xpl',!!ex.explore);setTimeout(renderCounter,0);phase=0;sel=null;hover=null;document.body.classList.remove('movesOpen');
  document.querySelectorAll('.ex').forEach(b=>b.classList.toggle('on',b.dataset.id===ex.id));
  cam.yaw=ex.view[0];cam.pitch=ex.view[1];cam.zoom=1;fitCamera();
  zReg=ex.focus[0];buildZTabs();TRK.L=[];TRK.R=[];COMTRAIL.length=0;TRACE.ids=[];$('surfG').style.display=ex.id==='run'?'flex':'none';
@@ -4160,11 +4218,12 @@ function updateUI(){
  const IP=interp(ex,phase);
  if(ex.blocks){const b=ex.blocks[IP._bi!=null?IP._bi:0]||ex.blocks[0];const n=ex.blocks.length;
   const t=(n>1?`Block ${b.i+1} of ${n} · ${b.label} · `:'')+b.name;if($('capT').textContent!==t)$('capT').textContent=t;
-  let cue=IP._cue||'';if(!IP._rep){const s_=Math.max(1,Math.ceil((b.r1-phase)*ex.dur/Math.max(speed,.01)));cue=(b.posCue?b.posCue+' · ':'')+'Get ready: '+b.name+' … '+s_;}
-  setCap(cue);
-  const x=`<span class="rp">${IP._rep?(b.reps>1?'Rep '+IP._rep+' of '+b.reps:'')+(IP._sd||''):'Get ready'}</span><span>${b.src}</span><span>Dose: ${b.dose}</span>${b.next?`<span>Next: ${b.next}</span>`:''}`;
+  let cue=(IP._sc||IP._cue)||'',sub='',say=cue;if(!IP._rep){const s_=Math.max(1,Math.ceil((b.r1-phase)*ex.dur/Math.max(speed,.01)));say=(b.posCue?b.posCue+'. ':'')+'Get ready: '+b.name+'.';cue=(b.posCue?b.posCue+' · ':'')+'Get ready: '+b.name+' … '+s_;sub=IP._tip||'';}
+  else sub=DETAIL==='simple'?(IP._rep===1&&IP._bi!=null&&ex.blocks[IP._bi]?checkTipB(ex,IP._bi):''):([IP._why,IP._rep===1?checkTipB(ex,IP._bi):''].filter(Boolean).join(' '));
+  setCap(cue);setSub(sub);if(say!==lastSay){lastSay=say;if(playing)speakTxt(say+(IP._rep?'':' '+(IP._tip||'').replace(/Breath:.*?\(↕\)\. /,'')));}
+  const x=`<span class="rp">${IP._rep?(b.reps>1?'Rep '+IP._rep+' of '+b.reps:'')+(IP._sd||''):'Get ready'}</span><span>${b.src}</span><span>Dose: ${b.dose}</span>${b.next?`<span class="nx">Next: ${b.next}</span>`:''}`;
   if($('capX').innerHTML!==x)$('capX').innerHTML=x;$('capP').style.width=clamp((phase-b.t0)/(b.t1-b.t0),0,1)*100+'%';if(!document.body.classList.contains('follow')){document.body.classList.add('follow');layoutCam();}}
- else{if(document.body.classList.contains('follow')){document.body.classList.remove('follow');layoutCam();}const cap=(IP._okA===0?'✕ AVOID — ':IP._okA===1?'✓ ':'')+IP._cap;setCap(cap);{const c=$('cap').classList;c.toggle('vBad',IP._ok===0);c.toggle('vGood',IP._ok===1);}if($('capT').textContent!==ex.name)$('capT').textContent=ex.name;}
+ else{if(document.body.classList.contains('follow')){document.body.classList.remove('follow');layoutCam();}const cap=(IP._okA===0?'✕ AVOID — ':IP._okA===1?'✓ ':'')+(IP._sc||IP._cap);setCap(cap);setSub(DETAIL==='simple'?(IP._tip||''):[IP._why,IP._tip].filter(Boolean).join(' '));if(cap!==lastSay){lastSay=cap;if(playing)speakTxt(cap);}{const c=$('cap').classList;c.toggle('vBad',IP._ok===0);c.toggle('vGood',IP._ok===1);}if($('capT').textContent!==ex.name)$('capT').textContent=ex.name;}
  if(!scrubbing)$('tl').value=Math.round(phase*1000);
  if(++uiTick%3)return;if(uiTick%9===0)navTick();
  for(const r of rows){const a=MUSK[r.id+'L'],b=MUSK[r.id+'R'];const ca=STATECOL[a.state],cb=STATECOL[b.state];r.dL.style.background=ca;r.dR.style.background=cb;
@@ -4210,7 +4269,13 @@ function init(){
  setSimple(SIMPLE);
  if(!readHash()){cT='deltLat';enterExplore();enterPick();let mp=true;try{mp=localStorage.getItem('ml_mp')!=='0';}catch(_){}if(mp)openModes();}addEventListener('hashchange',()=>{readHash();applySettings(location.hash);});
  const setPlay=v=>{playing=v;$('play').textContent=v?'❚❚ Pause':'▶ Play';};
- $('play').onclick=()=>setPlay(!playing);
+ $('play').onclick=()=>{setPlay(!playing);if(!playing&&window.speechSynthesis)speechSynthesis.cancel();else lastSay='';};
+ const syncNov=()=>{$('bVoice').textContent=VOICE?'🔊 Voice':'🔈 Voice';$('bVoice').classList.toggle('on',VOICE);$('bDetail').textContent=DETAIL==='simple'?'📖 Simple':'📖 Full';
+  $('bRange').textContent=EASYR?'↕ Smaller':'↕ Full range';$('bRange').classList.toggle('on',EASYR);try{localStorage.setItem('ml_detail',DETAIL);localStorage.setItem('ml_easy',EASYR?'1':'0');}catch(_){}};
+ $('bVoice').onclick=()=>{VOICE=!VOICE;if(!VOICE&&window.speechSynthesis)speechSynthesis.cancel();lastSay='';syncNov();toast(VOICE?'🔊 Voice on: the coach reads each cue aloud.':'🔈 Voice off');};
+ $('bDetail').onclick=()=>{DETAIL=DETAIL==='simple'?'full':'simple';syncNov();toast(DETAIL==='simple'?'📖 Simple: one short cue at a time, plus a check on the first rep.':'📖 Full: the short cue, plus the anatomy below it (why it works).');};
+ $('bRange').onclick=()=>{EASYR=!EASYR;syncNov();toast(EASYR?'↕ Smaller range: every move is about 60% as big. Easier to learn and to control.':'↕ Full range');};
+ syncNov();
  $('step').onclick=()=>{setPlay(false);phase=(phase+.01)%1;};
  $('tl').addEventListener('input',e=>{scrubbing=true;phase=e.target.value/1000;});
  $('tl').addEventListener('change',()=>{scrubbing=false;});

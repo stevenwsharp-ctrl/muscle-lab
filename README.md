@@ -123,6 +123,16 @@ Every lesson uses yoga teaching methods to make it easier to follow:
 - **Pause and notice:** between moves, notice the muscle that just worked.
 - **Safety:** if anything hurts, make the move smaller.
 
+### 🌱 Made for new users
+- **New here? 3 steps** box in the mode picker, with **▶ Start easy** (5 min, standing) and **🔊 Turn on Voice**. Hide it with "Hide this".
+- **One short cue at a time.** The big line is breath + action + tempo, in plain words ("Breathe out (ease) or in (power). Lower for 3 s."). Anatomy and jargon (eccentric, concentric) stay out of the big line.
+- **📖 Simple / Full.** Simple (default): the short cue, and a check on the first rep. Full: the short cue plus the anatomy below it (why it works).
+- **Tip line under the cue:** position, **Think:** (an outcome cue, for example "Push the floor away"), **Check:** (a common mistake and the fix), **Effort:** (talk test: "you can talk in short sentences").
+- **🔊 Voice:** the coach reads each cue aloud, so you do not have to look at the screen in a plank.
+- **↕ Smaller range:** every move is about 60% as big. Easier to learn and to control. Works at once, in every lesson.
+- **Next** shows the next move and its position, also on the phone.
+- Settings stay on the device (Simple/Full, Smaller range).
+
 ### 🏛 Classical physique
 Train the muscles that classical artists carved. Choose a statue, then a stage.
 
