@@ -117,7 +117,7 @@ A mode picker opens at the start: Train a muscle, Activities, Yoga, Bath yoga, M
 ### 🧘 Teaching method (all lessons)
 Every lesson uses yoga teaching methods to make it easier to follow:
 - **Position:** each lesson says the start position. When the body changes position, the cue says so (⬇ down to the floor, ⬆ up off the floor, ↻ change position on the floor). The ready time is 4 s longer for a change. "Next" also shows the next position.
-- **Breath with movement:** breathe in to rise or open, breathe out to lower, fold or twist. Yoga flows keep their own breath cues.
+- **Breath with movement, two cues:** EASE: breathe in to rise or open, out to lower or fold. POWER: breathe out on the effort (lift, push, pull), in to lower. Each move gives both cues ("Breathe in for ease, or out for power"), and the lesson asks you to try both and feel which one makes power and which one makes ease. Breathe out on a twist. Yoga flows keep their own breath cues.
 - **Watch first, then follow:** the first move shows one rep before you join in.
 - **One focus:** each move names one main muscle to feel.
 - **Pause and notice:** between moves, notice the muscle that just worked.

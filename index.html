@@ -1882,18 +1882,20 @@ function posChange(a,b){const B=POSN[b];if(!B||a===b)return null;
  if(POSFLOOR.has(a)&&POSFLOOR.has(b))return{cap:`↻ Stay on the floor. Change position: ${B.s}. ${B.h}`,cue:`↻ On the floor · ${B.s}`};
  return{cap:`↻ Change position: ${B.s}. ${B.h}`,cue:`↻ Now ${B.s}`};}
 const BRRX=/\b(breath|breathe|breathes|breathing|inhale|exhale)\b/i;
+function vertScore(W){const y=n=>W[n].p[1];return y('head')+.6*(y('Lhand')+y('Rhand'))/2;}
 function riseScore(W,P){const y=n=>W[n].p[1];const tw=Math.abs(P['chest.t']||0)+Math.abs(P['spine.t']||0)+Math.abs(P['spine.s']||0)+Math.abs(P['chest.s']||0);
  return y('head')+.6*(y('Lhand')+y('Rhand'))/2-.5*tw;}
 // breath for each key of a move: 'in' (rise, open), 'out' (lower, fold, twist), 'hold', or null
 function breathKeys(m){if(m._brk&&m._brkK===m.K)return m._brk;const out=m.K.map(()=>null);
- try{if(m.dur>=2.5){const sc=m.K.map(k=>riseScore(solve(m,k.t),k.P));
-  const n=m.K.length,dir=j=>{const d=sc[j]-sc[j-1];return d>4?'in':d<-4?'out':null;},skip=j=>!!(m.K[j].br||BRRX.test(m.K[j].cap||'')||/PULSE|One more gentle squeeze/.test(m.K[j].cap||''));let used=false;
+ try{if(m.dur>=2.5){const Ws=m.K.map(k=>solve(m,k.t));const sc=m.K.map((k,j)=>riseScore(Ws[j],k.P)),sv=Ws.map(vertScore);
+  const n=m.K.length,dir=j=>{const d=sc[j]-sc[j-1],dv=sv[j]-sv[j-1];return d>4?'in':d<-4?(Math.abs(dv)<=4?'tw':'out'):null;},skip=j=>!!(m.K[j].br||BRRX.test(m.K[j].cap||'')||/PULSE|One more gentle squeeze/.test(m.K[j].cap||''));let used=false;
   for(let j=1;j<n;j++){if(used){used=false;continue;}if(skip(j))continue;const d=dir(j);
    if(d){out[j]=d;continue;}
-   const nx=j+1<n?dir(j+1):null;if(nx&&!skip(j+1)){out[j]=nx;used=true;continue;} // a pause that announces the next move: cue the breath for that move
+   const nx=j+1<n&&!/\b(Hold|hold|Pause|pause|Squeeze for)\b/.test(m.K[j].cap||'')?dir(j+1):null;if(nx&&!skip(j+1)){out[j]=nx;used=true;continue;} // a pause that announces the next move: cue the breath for that move
    out[j]=out[j-1]==='hold'?null:'hold';}}}catch(_){}
  m._brk=out;m._brkK=m.K;return out;}
-const BRTXT={in:'Breathe in. ',out:'Breathe out. ',hold:'Keep breathing. '};
+const BRTXT={in:'Breathe in for ease, or out for power. ',out:'Breathe out for ease, or in for power. ',tw:'Breathe out as you turn. ',hold:'Keep breathing. '};
+const BRINTRO='Two breath cues: EASE: breathe in as you rise or open, out as you lower or fold. The move feels light and smooth. POWER: breathe out on the effort (lift, push, pull), in as you lower. The core braces and the move feels strong. Try both. Feel which one makes power and which one makes ease. ';
 function focusOf(m){const id=(m.work||[])[0];const d=id&&MDEFK[id];if(!d)return null;const t=d.short||d.name;return /^[A-Z][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t;}
 function buildPlanEx(T,plan,title){
  const parts=((CF!=='all'&&!plan.noCF&&MUSK[T+'L'])?plan.blocks.map(b=>Object.assign({},b,{m:tempoMove(b.m,T,CF)})):plan.blocks).map(b=>Object.assign({},b));parts.forEach(b=>prep(b.m));
@@ -1903,7 +1905,7 @@ function buildPlanEx(T,plan,title){
  let off=0;const K=[],blocks=[];
  parts.forEach((b,i)=>{const m=b.m;const pre=(parts.length>1?`${i+1}/${parts.length} · ${b.label} — `:'')+`${m.name} (${m.src}). `;
   const fc=focusOf(m),pf=i?focusOf(parts[i-1].m):null,bk=breathKeys(m);
-  const teach=(b._chg?b._chg.cap+' ':'')+(i===0?'Watch the figure for one rep, then join in. Breathe in as you rise or open; breathe out as you lower, fold or twist. If anything hurts, make the move smaller. ':(pf?`Pause. Notice the ${pf}. `:''))+(fc?`Focus: ${fc}. `:'');
+  const teach=(b._chg?b._chg.cap+' ':'')+(i===0?'Watch the figure for one rep, then join in. '+(bk.some(x=>x==='in'||x==='out')?BRINTRO:'')+'If anything hurts, make the move smaller. ':(pf?`Pause. Notice the ${pf}. `:'')+(bk.some(x=>x==='in'||x==='out')?'Breath: try ease or power. ':''))+(fc?`Focus: ${fc}. `:'');
   K.push({t:off,P:full(m.K[0].P),cap:pre+teach+(b.ready?'Move into the start.':'Get ready.'),cue:(b._chg&&i>0?b._chg.cue+' · ':'')+(b.ready?'Next: ':'Get ready: ')+m.name,rep:0,bi:i});
   const asym=isAsym(m);const s0=moveSide(m);for(let r=0;r<RPb(b);r++){const base=off+(RDb(b)+r*m.dur)/total;const mr=asym&&r%2===1&&!m.oneSide;const sd=asym?((mr?(s0==='L'?'R':'L'):s0)==='L'?' · left side':' · right side'):'';m.K.forEach((k,j)=>{const bt=r===0||bk[j]!=='hold'?(BRTXT[bk[j]]||''):'';const c0=mr?mirCap(k.cap):k.cap;K.push({t:base+k.t*m.dur/total,P:full(mr?mirP(k.P):k.P),cap:pre+bt+c0,cue:bt+c0,rep:r+1,bi:i,sd,br:k.br});});}
   blocks.push({pos:b._pos,posCue:i>0&&b._chg?b._chg.cue:null,reps:RPb(b),t0:off,t1:off+bd[i]/total,r1:off+RDb(b)/total,ws:new Set(m.work),ss:new Set(m.stab.filter(x=>!m.work.includes(x))),i,name:m.name,src:m.src,dose:m.dose,label:b.label});off+=bd[i]/total;});
@@ -4132,7 +4134,7 @@ function buildZTabs(){const t=$('zTabs');t.innerHTML='';const ord=[...ex.focus,.
 const $=id=>document.getElementById(id);
 function setSweep(v){sweep=v;const b=$('sweep');if(b)b.classList.toggle('on',v);if(ex)ex._sw=null;}
 function teachSingle(e){if(e._taught||e.blocks||!e.K||!e.K.length)return;e._taught=1;try{const bk=breathKeys(e);e.K.forEach((k,j)=>{if(bk[j])k.cap=BRTXT[bk[j]]+k.cap;});
- const p=posOf(e);if(POSN[p]&&p!=='stand')e.K[0].cap=`Start position: ${POSN[p].s}. `+e.K[0].cap;}catch(_){}}
+ const p=posOf(e);if(bk.some(x=>x==='in'||x==='out'))e.K[0].cap=BRINTRO+e.K[0].cap;if(POSN[p]&&p!=='stand')e.K[0].cap=`Start position: ${POSN[p].s}. `+e.K[0].cap;}catch(_){}}
 function selectEx(e){
  capAt=0;capNext='';ex=e;prep(ex);teachSingle(ex);document.body.classList.toggle('xpl',!!ex.explore);setTimeout(renderCounter,0);phase=0;sel=null;hover=null;document.body.classList.remove('movesOpen');
  document.querySelectorAll('.ex').forEach(b=>b.classList.toggle('on',b.dataset.id===ex.id));
