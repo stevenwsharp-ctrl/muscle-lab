@@ -3599,7 +3599,7 @@ function drawFBMeter(){if(!ex.fbProg)return;const ph=document.body.classList.con
 // statues: Doryphoros (Polykleitos' Canon), David (Michelangelo), Vitruvian Man (Leonardo), Discobolus (Myron)
 // =========================================================
 Object.assign(MOVES,{
- clContra:{name:'Contrapposto stand (statue stance)',src:'Classical · Polykleitos',dur:10,dose:'3 × 20 s each side',base:{'anc.R':1},
+ clContra:{name:'Contrapposto stand (statue stance)',side:'R',src:'Classical · Polykleitos',dur:10,dose:'3 × 20 s each side',base:{'anc.R':1},
   keys:[{t:0,p:{'B.sh.a':6},cap:'Stand on both feet. The weight is even, the hips and the shoulders are level.'},
    {t:.22,p:{'R.kn':2,'L.kn':24,'L.hip.f':14,'L.hip.a':4,'L.an':-16,'root.roll':-2,'spine.s':-6,'chest.s':-4,'neck.t':-18,'L.sh.a':12,'R.sh.a':4},cap:'Contrapposto: put all the weight on the right leg and relax the left knee. The right hip goes up, the right shoulder goes down, and the head turns toward the standing leg. This is the stance of the Doryphoros and of David.'},
    {t:.45,p:{},cap:'Hold. The right glute medius holds the pelvis. The obliques and QL bunch on the right side and lengthen on the left side. This is why Greek sculptors carved the obliques so clearly.'},
@@ -3612,7 +3612,7 @@ Object.assign(MOVES,{
    {t:.55,p:{},cap:'Hold without a breath for 10 s, or take small breaths. The waist becomes narrow. Classical statues show a narrow waist between a wide chest and the obliques.'},
    {t:.85,p:{'chest.f':0,'B.clav.e':0},cap:'Relax and breathe normally.'}],
   work:['tva','intOblique'],stab:['diaphragm','pelvicFloor','multifidus','rectusAbd']},
- clSuitcase:{name:'Suitcase side bend',src:'Classical · obliques',dur:7,dose:'3 × 10 each side · 25 lb kettlebell in one hand',base:{'B.sh.a':4},
+ clSuitcase:{name:'Suitcase side bend',side:'R',src:'Classical · obliques',dur:7,dose:'3 × 10 each side · 25 lb kettlebell in one hand',base:{'B.sh.a':4},
   keys:[{t:0,p:{},cap:'Stand tall with a weight in the right hand.'},
    {t:.4,p:{'spine.s':-14,'chest.s':-8,'neck.s':-4},cap:'Bend slowly to the right. The left obliques and the left QL lengthen under load (eccentric).'},
    {t:.75,p:{'spine.s':4,'chest.s':2,'neck.s':0},cap:'Lift back up and a little past the center. The left obliques shorten. These muscles make the ridge above the hip on a classical statue.'}],
@@ -3642,7 +3642,7 @@ Object.assign(MOVES,{
    {t:.45,p:{'R.hip.f':-12,'R.kn':94,'R.an':-32,'L.hip.f':86,'L.kn':90,'L.an':4,'root.pitch':4},cap:'Lower for 3 s until the front knee bends to 90°. The front knee goes forward over the toes: this works the vastus medialis, the teardrop above the knee on classical statues.'},
    {t:.85,p:{'R.hip.f':-14,'R.kn':8,'R.an':-28,'L.hip.f':18,'L.kn':6,'L.an':-4,'root.pitch':0},cap:'Push through the front foot to come up. The glute and the quads shorten.'}],
   work:['vastMed','vastLat','rectFem','gluteMax'],stab:['gluteMed','adductors','intOblique','tibAnt','soleus']},
- clWoodchop:{name:'Woodchop (high to low turn)',src:'Classical · Myron',dur:6,dose:'3 × 8 each side · one 10 lb dumbbell, then the 25 lb kettlebell',base:{'B.hip.a':10},
+ clWoodchop:{name:'Woodchop (high to low turn)',side:'R',src:'Classical · Myron',dur:6,dose:'3 × 8 each side · one 10 lb dumbbell, then the 25 lb kettlebell',base:{'B.hip.a':10},
   keys:[{t:0,p:{'B.sh.f':140,'B.sh.a':10,'B.el':10,'chest.t':26,'spine.t':10,'neck.t':22,'L.an':-10},cap:'Start: hold the dumbbell or the kettlebell with both hands, high on the left side. The trunk turns to the left.'},
    {t:.45,p:{'B.sh.f':40,'B.sh.a':10,'chest.t':-28,'spine.t':-12,'neck.t':-20,'root.pitch':20,'B.hip.f':24,'B.kn':22,'L.an':0,'R.an':-10},cap:'Chop down and across to the right knee. The hips turn first, then the trunk, then the arms. The obliques and the serratus make the turn: the same chain as the Discobolus throw.'},
    {t:.6,p:{},cap:'Pause low. Keep the spine long.'},
@@ -3732,7 +3732,7 @@ function clTool(k,i){const t=CLKIT[k];return(Array.isArray(t)?t[i]:t)||'none';}
 const CLPROP={db5:['db5'],db10:['db10'],db1:['db1'],kb:['kb'],kb1:['kb1']};
 let CLG='david',CLS=0,CLMARB=new Set();
 function clsPlay(g,i){CLG=g;CLS=i;const G=CLGOALS[g],S=CLST[i];CLMARB=new Set(G.mus);const T0=G.mus.find(x=>MUSK[x+'L'])||'oblique';const R=rolesFor(T0);
- const blocks=G.st[i].filter(k=>MOVES[k]).map(k=>{const m0=MOVES[k];const T=m0.work.find(x=>MUSK[x+'L'])||T0;const m1=S.tempo==='con'?m0:tempoMove(m0,T,S.tempo);const tl=CLTOOLS[clTool(k,i)];const m=Object.assign({},m1,{dose:(m1.dose||'')+' · '+tl.ic+' '+tl.n});return{m,label:`${G.ic} ${G.n} · ${S.ic} ${S.n} · ${tl.ic} ${tl.sh}`,k,reps:S.reps,tool:clTool(k,i)};});
+ const blocks=G.st[i].filter(k=>MOVES[k]).map(k=>{const m0=MOVES[k];const T=m0.work.find(x=>MUSK[x+'L'])||T0;const m1=S.tempo==='con'?m0:tempoMove(m0,T,S.tempo);const tl=CLTOOLS[clTool(k,i)];const m=Object.assign({},m1,{dose:(m1.dose||'')+' · '+tl.ic+' '+tl.n});prep(m);const two=isAsym(m)&&!m.oneSide;const reps=two?Math.max(2,S.reps+S.reps%2):S.reps;return{m,label:`${G.ic} ${G.n} · ${S.ic} ${S.n} · ${tl.ic} ${tl.sh}${two?' · both sides':''}`,k,reps,tool:clTool(k,i)};});
  const e=buildPlanEx(T0,{R,blocks,noCF:true},`${G.ic} ${G.n} · ${S.ic} ${S.n}`);e.clsProg=1;e.effort=S.eff;e.stage=null;e.blockProps=blocks.map(b=>CLPROP[b.tool]||[]);selectEx(e);sel=null;playing=true;
  if(document.body.classList.contains('phone')){document.body.classList.add('sheetMini');$('cMin').textContent='▴';syncSheet();fitCamera();}
  try{history.replaceState(null,'','#cls-'+g+'-'+(i+1));}catch(_){}toast(`${G.ic} ${G.n} · ${S.ic} ${S.n}: ${S.how}`);renderCLS();}
@@ -3747,7 +3747,7 @@ function renderCLS(){const O=$('cOut');const G=CLGOALS[CLG];CLMARB=new Set(G.mus
  h+=`<div class="csub" style="margin-top:8px"><b>Canon proportions</b> · Polykleitos: about 7 heads tall · Leonardo: arm span = height, shoulders = ¼ of the height, head = ⅛, foot = ⅐. The "golden ratio" link to Leonardo is a later myth; his text does not use it.<br><span style="color:#f5e6c8">●</span> a carved muscle of this statue. On the body, these muscles have a marble edge. Build up over weeks: wake → control → strength → statue. Shape comes from training plus low body fat; genetics set the final form. Education only, not medical advice.</div>`;
  O.innerHTML=h;O.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{CLG=b.dataset.cg;renderCLS();});O.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>clsPlay(CLG,+b.dataset.cs));}
 {const _ry3=renderYoga;renderYoga=function(){if(yMode==='cls')return renderCLS();return _ry3();};
- const _yi3=yogaIdle;yogaIdle=function(){if(yMode==='cls'){const R=rolesFor('oblique');const e=buildPlanEx('oblique',{R,blocks:[{m:MOVES.clContra,label:'Classical physique',k:'clContra',reps:1}],noCF:true},'Classical physique');e.clsProg=1;e.name='Classical physique · choose a statue and a stage';return e;}return _yi3();};
+ const _yi3=yogaIdle;yogaIdle=function(){if(yMode==='cls'){const R=rolesFor('oblique');const e=buildPlanEx('oblique',{R,blocks:[{m:MOVES.clContra,label:'Classical physique',k:'clContra',reps:2}],noCF:true},'Classical physique');e.clsProg=1;e.name='Classical physique · choose a statue and a stage';return e;}return _yi3();};
  const _ey3=enterYoga;enterYoga=function(mode){_ey3(mode);if(mode==='cls'){setBreath(false);$('coach').querySelector('.chd b').textContent='🏛 Classical physique';renderCLS();}};}
 
 
