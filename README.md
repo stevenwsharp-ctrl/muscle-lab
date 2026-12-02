@@ -127,6 +127,11 @@ Train the muscles that classical artists carved. Choose a statue, then a stage.
 - 4 stages: 🌱 Wake → 🌿 Control → 🔥 Strength → 🗿 Statue (full-tension pose holds, or speed for the Discobolus).
 - 10 new moves: contrapposto stand, stomach vacuum, suitcase side bend, side raise, serratus reach, push-up, split squat, woodchop, Discobolus wind-up and throw, Vitruvian reach.
 - The carved muscles of the statue have a marble edge on the body.
+- **Main tools:** 🔔 one 25 lb kettlebell, 🏋 2 × 5 lb dumbbells, 🏋 2 × 10 lb dumbbells.
+  - Each move shows its tool for each stage, and the figure holds that weight.
+  - Load ladder: body weight → 5 lb → 10 lb → kettlebell. Go up one step when all reps are clean with a 3 s lowering.
+  - 5 kit moves: goblet squat (kettlebell), halo (10 lb dumbbell, then kettlebell), overhead press, bent-over row, farmer hold and shrug (dumbbells).
+  - Suitcase side bend, kettlebell swing and hip hinge use the kettlebell. Woodchop goes from one 10 lb dumbbell to the kettlebell.
 - Canon proportions: Polykleitos about 7 heads tall. Leonardo: arm span = height, shoulders = ¼ of the height, head = ⅛, foot = ⅐.
 - Share a program with `#cls-<dory|david|vitru|disco>-<1-4>`.
 

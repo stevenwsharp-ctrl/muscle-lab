@@ -893,10 +893,20 @@ function buildScene(ex,W,t,simT,opt){
  // muscles
  for(const mu of MUS){if(layer==='surface'&&mu.d.deep)continue;if(layer==='deep'&&!mu.d.deep)continue;for(const st of mu.strands)items.push({k:'mus',mu,pts:strandPts(W,st)});}
  // props
- const pr=ex.props;
+ let pr=ex.props;if(ex.blockProps&&ex.blocks){const b=ex.blocks.find(b=>phase>=b.t0&&phase<b.t1)||ex.blocks[0];pr=pr.concat(ex.blockProps[b.i]||[]);}
  if(pr.includes('dumbbells'))for(const S of['L','R']){const h=W[S+'hand'];const c=add(h.p,ap(h.R,[0,-5,0]));const ax=ap(h.R,[0,0,1]);
   items.push(L(add(c,mulS(ax,-7)),add(c,mulS(ax,7)),1.6,'#9aa4b2'));
   for(const k of[-6,6]){const e=add(c,mulS(ax,k));items.push(L(add(e,mulS(ax,-1.7)),add(e,mulS(ax,1.7)),8,'#3c4452',{cap:'butt',shade:true}));}}
+ for(const[pk,dr,dw]of[['db5',5.2,5.5],['db10',6.4,7.5]])if(pr.includes(pk))for(const S of['L','R']){const h=W[S+'hand'];const c=add(h.p,ap(h.R,[0,-5,0]));const ax=ap(h.R,[0,0,1]);
+  items.push(L(add(c,mulS(ax,-dr-1)),add(c,mulS(ax,dr+1)),1.6,'#9aa4b2'));
+  for(const k of[-dr,dr]){const e=add(c,mulS(ax,k));items.push(L(add(e,mulS(ax,-1.5)),add(e,mulS(ax,1.5)),dw,pk==='db5'?'#5b6b80':'#3c4452',{cap:'butt',shade:true}));}}
+ if(pr.includes('db1')){const a=W.Lhand.p,b=W.Rhand.p,c=mix(a,b,.5);const ax=[0,1,0];
+  items.push(L(add(c,mulS(ax,-8)),add(c,mulS(ax,8)),1.8,'#9aa4b2'));for(const k of[-7,7]){const e=add(c,mulS(ax,k));items.push(L(add(e,mulS(ax,-1.6)),add(e,mulS(ax,1.6)),7.5,'#3c4452',{cap:'butt',shade:true}));}}
+ if(pr.includes('kb')||pr.includes('kb1')){let a,b;if(pr.includes('kb1')){const S=W.Lhand.p[1]<W.Rhand.p[1]?'L':'R';const h=W[S+'hand'];a=add(h.p,ap(h.R,[0,-3,-2.5]));b=add(h.p,ap(h.R,[0,-3,2.5]));}
+  else{a=add(W.Lhand.p,ap(W.Lhand.R,[0,-3,0]));b=add(W.Rhand.p,ap(W.Rhand.R,[0,-3,0]));}
+  const c=mix(a,b,.5);items.push(L(a,b,1.9,'#2b2f36'));const bc=add(c,[0,-10,0]);
+  items.push(L(a,add(bc,[0,3,0]),1.9,'#2b2f36'));items.push(L(b,add(bc,[0,3,0]),1.9,'#2b2f36'));
+  items.push({k:'ball',c:bc,r:8.5,col:'#2b2f36',shade:true});}
  if(pr.includes('bar')){const y=ex.bar[1];items.push(L([-75,y,0],[75,y,0],3.2,'#c8d0da',{shade:true}));
   for(const x of[-75,75]){items.push(L([x,0,0],[x,y+6,0],5,'#465063',{shade:true}));items.push(L([x,0,-25],[x,0,25],5,'#465063'));}}
  if(pr.includes('rope')){
@@ -3602,13 +3612,13 @@ Object.assign(MOVES,{
    {t:.55,p:{},cap:'Hold without a breath for 10 s, or take small breaths. The waist becomes narrow. Classical statues show a narrow waist between a wide chest and the obliques.'},
    {t:.85,p:{'chest.f':0,'B.clav.e':0},cap:'Relax and breathe normally.'}],
   work:['tva','intOblique'],stab:['diaphragm','pelvicFloor','multifidus','rectusAbd']},
- clSuitcase:{name:'Suitcase side bend',src:'Classical · obliques',dur:7,dose:'3 × 10 each side · hold a weight',base:{'B.sh.a':4},
+ clSuitcase:{name:'Suitcase side bend',src:'Classical · obliques',dur:7,dose:'3 × 10 each side · 25 lb kettlebell in one hand',base:{'B.sh.a':4},
   keys:[{t:0,p:{},cap:'Stand tall with a weight in the right hand.'},
    {t:.4,p:{'spine.s':-14,'chest.s':-8,'neck.s':-4},cap:'Bend slowly to the right. The left obliques and the left QL lengthen under load (eccentric).'},
    {t:.75,p:{'spine.s':4,'chest.s':2,'neck.s':0},cap:'Lift back up and a little past the center. The left obliques shorten. These muscles make the ridge above the hip on a classical statue.'}],
   work:['oblique','intOblique','QL'],stab:['gluteMed','erector','forearmFlex','trapUpper']},
  clLatRaise:{name:'Side raise (the round shoulder cap)',src:'Classical · shoulders',dur:6,dose:'3 × 12, slow lowering',base:{'B.sh.a':6},
-  keys:[{t:0,p:{},cap:'Stand tall, a light weight in each hand.'},
+  keys:[{t:0,p:{},cap:'Stand tall, a 5 lb dumbbell in each hand (10 lb in the Strength stage).'},
    {t:.4,p:{'B.sh.a':86,'B.sh.f':14,'B.el':10},cap:'Raise the arms out to the sides to shoulder height. The side deltoid lifts. A wide shoulder cap makes the V-shape of David.'},
    {t:.55,p:{},cap:'Pause. Keep the neck long: the upper trapezius stays quiet.'},
    {t:.92,p:{'B.sh.a':6,'B.sh.f':0,'B.el':0},cap:'Lower slowly for 3 s (eccentric).'}],
@@ -3632,13 +3642,13 @@ Object.assign(MOVES,{
    {t:.45,p:{'R.hip.f':-12,'R.kn':94,'R.an':-32,'L.hip.f':86,'L.kn':90,'L.an':4,'root.pitch':4},cap:'Lower for 3 s until the front knee bends to 90°. The front knee goes forward over the toes: this works the vastus medialis, the teardrop above the knee on classical statues.'},
    {t:.85,p:{'R.hip.f':-14,'R.kn':8,'R.an':-28,'L.hip.f':18,'L.kn':6,'L.an':-4,'root.pitch':0},cap:'Push through the front foot to come up. The glute and the quads shorten.'}],
   work:['vastMed','vastLat','rectFem','gluteMax'],stab:['gluteMed','adductors','intOblique','tibAnt','soleus']},
- clWoodchop:{name:'Woodchop (high to low turn)',src:'Classical · Myron',dur:6,dose:'3 × 8 each side · cable or band',base:{'B.hip.a':10},
-  keys:[{t:0,p:{'B.sh.f':140,'B.sh.a':10,'B.el':10,'chest.t':26,'spine.t':10,'neck.t':22,'L.an':-10},cap:'Start: hands together high on the left side, the trunk turned to the left.'},
+ clWoodchop:{name:'Woodchop (high to low turn)',src:'Classical · Myron',dur:6,dose:'3 × 8 each side · one 10 lb dumbbell, then the 25 lb kettlebell',base:{'B.hip.a':10},
+  keys:[{t:0,p:{'B.sh.f':140,'B.sh.a':10,'B.el':10,'chest.t':26,'spine.t':10,'neck.t':22,'L.an':-10},cap:'Start: hold the dumbbell or the kettlebell with both hands, high on the left side. The trunk turns to the left.'},
    {t:.45,p:{'B.sh.f':40,'B.sh.a':10,'chest.t':-28,'spine.t':-12,'neck.t':-20,'root.pitch':20,'B.hip.f':24,'B.kn':22,'L.an':0,'R.an':-10},cap:'Chop down and across to the right knee. The hips turn first, then the trunk, then the arms. The obliques and the serratus make the turn: the same chain as the Discobolus throw.'},
    {t:.6,p:{},cap:'Pause low. Keep the spine long.'},
    {t:.95,p:{'B.sh.f':140,'B.sh.a':10,'chest.t':26,'spine.t':10,'neck.t':22,'root.pitch':0,'B.hip.f':0,'B.kn':0,'L.an':-10,'R.an':0},cap:'Return slowly to the high start (eccentric for the obliques).'}],
   work:['oblique','intOblique','serratus','deltAnt','gluteMax'],stab:['rectusAbd','tva','gluteMed','adductors','vastLat']},
- clDiscus:{name:'Discobolus wind-up and throw',src:'Classical · Myron · power',dur:5,dose:'4 × 5 each side, no weight or a light ball',base:{'B.sh.a':8},
+ clDiscus:{name:'Discobolus wind-up and throw',src:'Classical · Myron · power',dur:5,dose:'4 × 5 each side · no weight, then 2 × 5 lb',base:{'B.sh.a':8},
   keys:[{t:0,p:{},cap:'Stand with the feet a little wider than the hips.'},
    {t:.3,p:{'anc.R':1,'R.kn':42,'R.hip.f':40,'R.an':18,'L.kn':22,'L.hip.f':10,'L.an':-24,'root.pitch':24,'chest.t':-30,'spine.t':-16,'R.sh.a':70,'R.sh.f':-30,'R.el':8,'L.sh.f':60,'L.el':70,'neck.t':-24},cap:'Wind-up: this is the pose of Myron\'s Discobolus. The weight is on the bent right leg, the trunk turns to the right, the right arm swings high behind. The obliques, serratus and glutes lengthen like a spring.'},
    {t:.55,p:{'anc.R':1,'R.kn':18,'R.hip.f':12,'R.an':-6,'L.kn':10,'root.pitch':8,'chest.t':18,'spine.t':12,'R.sh.a':80,'R.sh.f':80,'L.sh.f':10,'L.el':30,'neck.t':10},cap:'Throw: the right leg and the glute drive the hips around, then the obliques turn the trunk, then the arm follows. Power goes from the ground up.'},
@@ -3652,32 +3662,78 @@ Object.assign(MOVES,{
    {t:.72,p:{},cap:'Hold and breathe. Reach long through the fingers and the feet. Balanced and even on both sides: this is the ideal of the drawing.'},
    {t:.92,p:{'B.sh.a':6,'B.hip.a':0},cap:'Come back slowly.'}],
   work:['deltLat','supraspinatus','serratus','trapLower','gluteMed'],stab:['rectusAbd','tva','adductors','abdHallucis','trapUpper']}});
+// Steven's home kit: one 25 lb kettlebell, 2 × 5 lb dumbbells, 2 × 10 lb dumbbells
+Object.assign(MOVES,{
+ clGoblet:{name:'Goblet squat (the Greek thigh)',src:'Classical · kettlebell',dur:7,dose:'3 × 8–12 · 25 lb kettlebell at the chest',
+  base:{'B.sh.f':42,'B.sh.a':24,'B.el':132,'B.sh.r':-30,'B.hip.a':8,'B.hip.r':-10},
+  keys:[{t:0,p:{},cap:'Hold the 25 lb kettlebell by the horns, against the chest. The elbows point down. Stand tall, feet a little wider than the hips.'},
+   {t:.45,p:{'root.pitch':22,'B.hip.f':112,'B.kn':116,'B.an':32,'spine.f':-4},cap:'Lower for 3 s. The bell in front keeps the chest up. The knees go out over the toes: the quads, the vastus medialis and the glutes lengthen under load.'},
+   {t:.55,p:{},cap:'Pause at the bottom. The elbows touch the inside of the knees.'},
+   {t:.9,p:{'root.pitch':0,'B.hip.f':0,'B.kn':0,'B.an':0,'spine.f':0},cap:'Drive up through the whole foot. Squeeze the glutes at the top. This builds the full, even thighs of the Doryphoros.'}],
+  work:['vastMed','vastLat','rectFem','gluteMax','adductors'],stab:['rectusAbd','tva','erector','deltAnt','forearmFlex','soleus']},
+ clHalo:{name:'Halo (circle the weight around the head)',src:'Classical · kettlebell',dur:7,dose:'3 × 5 each way · one 10 lb dumbbell, then the 25 lb kettlebell',
+  base:{'B.sh.f':40,'B.sh.a':20,'B.el':135,'B.sh.r':-25},
+  keys:[{t:0,p:{},cap:'Hold the weight upside down at the chest, with both hands. Squeeze the glutes and the abs.'},
+   {t:.25,p:{'R.sh.f':125,'R.sh.a':55,'R.el':150,'L.sh.f':160,'L.sh.a':10,'L.el':140,'R.sh.r':-10,'L.sh.r':-10},cap:'Take the weight past the right ear. The ribs stay down: the abs and obliques stop the back from arching.'},
+   {t:.5,p:{'B.sh.f':140,'B.sh.a':60,'B.el':155,'B.sh.r':0},cap:'Behind the head. The serratus and the lower trapezius turn the shoulder blades up. The deltoids hold the weight in a circle.'},
+   {t:.75,p:{'L.sh.f':125,'L.sh.a':55,'L.el':150,'R.sh.f':160,'R.sh.a':10,'R.el':140,'R.sh.r':-10,'L.sh.r':-10},cap:'Past the left ear, and back to the front.'},
+   {t:.95,p:{'B.sh.f':40,'B.sh.a':20,'B.el':135,'B.sh.r':-25},cap:'Chest. Next rep, go the other way.'}],
+  work:['deltAnt','deltLat','serratus','trapLower','triceps'],stab:['rectusAbd','oblique','intOblique','tva','gluteMax','forearmFlex']},
+ clPress:{name:'Overhead press (the strong shoulders)',src:'Classical · dumbbells',dur:6,dose:'3 × 8–12 · 2 × 5 lb, then 2 × 10 lb',
+  base:{'B.sh.f':40,'B.sh.a':45,'B.el':130,'B.sh.r':-40},
+  keys:[{t:0,p:{},cap:'Hold a dumbbell at each shoulder. Stand tall. Squeeze the glutes.'},
+   {t:.4,p:{'B.sh.f':170,'B.sh.a':15,'B.el':5,'B.sh.r':0,'B.clav.e':10},cap:'Press up without a dip of the knees. The front and side deltoids and the triceps push. The serratus turns the shoulder blades up.'},
+   {t:.52,p:{},cap:'Top: the arms are next to the ears. The ribs stay down.'},
+   {t:.92,p:{'B.sh.f':40,'B.sh.a':45,'B.el':130,'B.sh.r':-40,'B.clav.e':0},cap:'Lower for 3 s to the shoulders (eccentric).'}],
+  work:['deltAnt','deltLat','triceps','serratus','trapLower','supraspinatus'],stab:['rectusAbd','intOblique','gluteMax','trapUpper','forearmFlex']},
+ clRow:{name:'Bent-over row (the wide back)',src:'Classical · dumbbells',dur:6,dose:'3 × 10–12 · 2 × 10 lb, 1 s squeeze',
+  base:{'root.pitch':45,'B.hip.f':45,'B.kn':15,'B.an':8,'neck.f':-20},
+  keys:[{t:0,p:{'B.sh.f':45,'B.el':5},cap:'Hinge forward with a flat back. A dumbbell hangs in each hand.'},
+   {t:.4,p:{'B.sh.f':-25,'B.sh.a':15,'B.el':95,'B.clav.p':-8},cap:'Pull the elbows back to the hips. The lats and the teres major make the V-shape of David. The rhomboids pull the shoulder blades together.'},
+   {t:.55,p:{},cap:'Squeeze for 1 s.'},
+   {t:.9,p:{'B.sh.f':45,'B.sh.a':0,'B.el':5,'B.clav.p':0},cap:'Lower slowly. Let the shoulder blades open.'}],
+  work:['lats','teresMajor','rhomboid','trapMid','deltPost','biceps'],stab:['erector','hamstrings','gluteMax','forearmFlex','rectusAbd']},
+ clFarmer:{name:'Farmer hold and shrug (the hands and forearms)',src:'Classical · dumbbells',dur:8,dose:'3 × 30–45 s hold · 2 × 10 lb or the kettlebell',base:{'B.sh.a':8},
+  keys:[{t:0,p:{},cap:'Hold a 10 lb dumbbell in each hand. Grip hard. Stand tall like a statue.'},
+   {t:.35,p:{'B.clav.e':12},cap:'Shrug slowly up. The upper trapezius lifts the shoulders. The grip stays hard: the forearm flexors work.'},
+   {t:.55,p:{},cap:'Hold for 2 s at the top.'},
+   {t:.85,p:{'B.clav.e':0},cap:'Lower slowly. Keep the grip. Michelangelo carved David with big hands and strong forearms.'}],
+  work:['forearmFlex','forearmExt','trapUpper'],stab:['rhomboid','rectusAbd','tva','gluteMed','QL','oblique']}});
 for(const k in MOVES)if(/^cl[A-Z]/.test(k)){const m=MOVES[k];m.id='mv_'+k;m.key=k;m.anchor=m.anchor||'ground';m.props=[];m.view=m.anchor==='pushup'?[75,14]:[35,10];m.icon='•';m.focus=['shoulder','core','hip','leg'];}
 const CLGOALS={
  dory:{ic:'🗿',n:'Doryphoros',who:'Polykleitos · c. 440 BC',
   why:'The Spear-Bearer is the "Canon" of Polykleitos: a rule of proportion where each part measures against the others (about 7 heads tall). He stands in contrapposto. Look for the "Greek belt": the rectus abdominis in clear panels, the obliques as a thick ridge over the hip bone, a firm glute medius and the teardrop of the vastus medialis above the knee.',
   mus:['rectusAbd','oblique','intOblique','gluteMed','vastMed','gastroc'],
-  st:[['clContra','deadBug','sideLift'],['clVacuum','clSuitcase','clContra'],['clSplitSquat','clSuitcase','fbHollow','fbCalf'],['clContra','fbPlank','clVacuum']]},
+  st:[['clContra','deadBug','sideLift'],['clVacuum','clSuitcase','clGoblet','clContra'],['clGoblet','clSplitSquat','clSuitcase','fbCalf'],['clContra','fbSwing','clVacuum']]},
  david:{ic:'🗽',n:'David',who:'Michelangelo · 1501–1504',
   why:'Michelangelo\'s David is a V-shape: wide shoulders, wide lats and a narrow waist. He also stands in contrapposto, with the head turned and the sternocleidomastoid clear on the neck. Look for the round side deltoids, a wide flat chest, the serratus anterior as fingers on the ribs, the obliques, and big forearms and hands.',
   mus:['deltLat','deltAnt','pec','serratus','lats','oblique','scm','forearmFlex'],
-  st:[['wallAngel','clSerratus','scap'],['clLatRaise','clSerratus','row'],['clPushup','climb','clLatRaise'],['clContra','clPushup','bdjFist']]},
+  st:[['wallAngel','clSerratus','scap'],['clLatRaise','clSerratus','clRow','clHalo'],['clPushup','clRow','clPress','clLatRaise'],['clContra','clFarmer','clPushup']]},
  vitru:{ic:'⭕',n:'Vitruvian Man',who:'Leonardo da Vinci · c. 1490',
   why:'Leonardo measured real men to test the rules of Vitruvius. In his text: the arm span is equal to the height, the shoulders are 1/4 of the height, the head is 1/8 of the height and the foot is 1/7 of the height. The ideal is balance: no muscle too big, both sides even, full reach overhead and wide legs. So this program trains range and symmetry, not size.',
   mus:['deltLat','trapLower','serratus','gluteMed','adductors','rectusAbd'],
-  st:[['clVitruvian','scap','neck'],['clVitruvian','ytw','sidelunge'],['press','sidelunge','fbHinge'],['clVitruvian','crane','warrior2']]},
+  st:[['clVitruvian','scap','neck'],['clVitruvian','clHalo','sidelunge'],['clPress','clGoblet','fbHinge'],['clVitruvian','crane','warrior2']]},
  disco:{ic:'🥏',n:'Discobolus',who:'Myron · c. 450 BC',
   why:'The Discus Thrower is a body caught in a spiral: the trunk twists, one leg loads, one arm swings back. The muscles that show are the muscles of rotation: the obliques, the serratus, the glutes, the quads and the hamstrings. Train the turn with control first, then with speed.',
   mus:['oblique','intOblique','serratus','gluteMax','vastLat','hamstrings','pec'],
-  st:[['deadBug','swingArms','clam'],['clWoodchop','sidelunge','bdjSway'],['clWoodchop','clSplitSquat','fbHinge'],['clDiscus','fbSwing','clWoodchop']]}};
+  st:[['deadBug','swingArms','clam'],['clWoodchop','sidelunge','clHalo'],['clWoodchop','clSplitSquat','fbHinge','fbSwing'],['clDiscus','fbSwing','clWoodchop']]}};
 const CLST=[{ic:'🌱',n:'Wake',eff:.15,tempo:'pulse',reps:1,how:'Gentle 3 s squeezes, about 15% effort. Feel each carved muscle switch on.'},
  {ic:'🌿',n:'Control',eff:.35,tempo:'ctrl',reps:2,how:'Slow, full range, 3 s each way, light load.'},
  {ic:'🔥',n:'Strength',eff:.7,tempo:'ecc',reps:2,how:'More load, 6–12 reps, 3 s lowering. Muscle shape grows with weeks of this stage.'},
  {ic:'🗿',n:'Statue',eff:1,tempo:'con',reps:2,how:'Hold the statue stance with full tension for 5–10 s, then relax. For the Discobolus, move fast. Long rests.'}];
+const CLTOOLS={none:{ic:'✋',n:'Body weight',sh:'body weight'},db5:{ic:'🏋',n:'2 × 5 lb dumbbells',sh:'2 × 5 lb'},db10:{ic:'🏋',n:'2 × 10 lb dumbbells',sh:'2 × 10 lb'},
+ db1:{ic:'🏋',n:'One 10 lb dumbbell, both hands',sh:'1 × 10 lb, both hands'},kb:{ic:'🔔',n:'25 lb kettlebell, both hands',sh:'25 lb kettlebell'},kb1:{ic:'🔔',n:'25 lb kettlebell, one hand',sh:'25 lb kettlebell, one hand'}};
+// tool for each move at each stage: [Wake, Control, Strength, Statue]
+const CLKIT={clSuitcase:'kb1',clGoblet:'kb',fbSwing:'kb',fbHinge:'kb',fbCalf:'db10',clFarmer:'db10',
+ clSplitSquat:['none','db10','db10','db10'],clLatRaise:['none','db5','db10','db5'],clSerratus:['none','db5','db10','db5'],
+ clRow:['db5','db10','db10','db10'],clHalo:['db1','db1','kb','kb'],clPress:['db5','db5','db10','db10'],
+ clWoodchop:['none','db1','kb','kb'],clDiscus:['none','none','db5','db5'],clVitruvian:['none','none','db5','none'],deadBug:['none','none','db5','db5']};
+function clTool(k,i){const t=CLKIT[k];return(Array.isArray(t)?t[i]:t)||'none';}
+const CLPROP={db5:['db5'],db10:['db10'],db1:['db1'],kb:['kb'],kb1:['kb1']};
 let CLG='david',CLS=0,CLMARB=new Set();
 function clsPlay(g,i){CLG=g;CLS=i;const G=CLGOALS[g],S=CLST[i];CLMARB=new Set(G.mus);const T0=G.mus.find(x=>MUSK[x+'L'])||'oblique';const R=rolesFor(T0);
- const blocks=G.st[i].filter(k=>MOVES[k]).map(k=>{const m0=MOVES[k];const T=m0.work.find(x=>MUSK[x+'L'])||T0;const m=S.tempo==='con'?m0:tempoMove(m0,T,S.tempo);return{m,label:`${G.ic} ${G.n} · ${S.ic} ${S.n}`,k,reps:S.reps};});
- const e=buildPlanEx(T0,{R,blocks,noCF:true},`${G.ic} ${G.n} · ${S.ic} ${S.n}`);e.clsProg=1;e.effort=S.eff;e.stage=null;selectEx(e);sel=null;playing=true;
+ const blocks=G.st[i].filter(k=>MOVES[k]).map(k=>{const m0=MOVES[k];const T=m0.work.find(x=>MUSK[x+'L'])||T0;const m1=S.tempo==='con'?m0:tempoMove(m0,T,S.tempo);const tl=CLTOOLS[clTool(k,i)];const m=Object.assign({},m1,{dose:(m1.dose||'')+' · '+tl.ic+' '+tl.n});return{m,label:`${G.ic} ${G.n} · ${S.ic} ${S.n} · ${tl.ic} ${tl.sh}`,k,reps:S.reps,tool:clTool(k,i)};});
+ const e=buildPlanEx(T0,{R,blocks,noCF:true},`${G.ic} ${G.n} · ${S.ic} ${S.n}`);e.clsProg=1;e.effort=S.eff;e.stage=null;e.blockProps=blocks.map(b=>CLPROP[b.tool]||[]);selectEx(e);sel=null;playing=true;
  if(document.body.classList.contains('phone')){document.body.classList.add('sheetMini');$('cMin').textContent='▴';syncSheet();fitCamera();}
  try{history.replaceState(null,'','#cls-'+g+'-'+(i+1));}catch(_){}toast(`${G.ic} ${G.n} · ${S.ic} ${S.n}: ${S.how}`);renderCLS();}
 function renderCLS(){const O=$('cOut');const G=CLGOALS[CLG];CLMARB=new Set(G.mus);
@@ -3685,8 +3741,9 @@ function renderCLS(){const O=$('cOut');const G=CLGOALS[CLG];CLMARB=new Set(G.mus
  <div class="ch3" style="margin:6px 0 4px">1. Choose the statue</div><div class="pkrow" style="flex-wrap:wrap;gap:6px">`+Object.entries(CLGOALS).map(([k,g])=>`<button class="pk${k===CLG?' on':''}" data-cg="${k}">${g.ic} ${g.n}</button>`).join('')+`</div>
  <div class="ctip" style="margin:8px 0"><b>${G.ic} ${G.n}</b> <span style="color:var(--dim)">(${G.who})</span><br>${G.why}</div>
  <div class="csub" style="margin:0 0 6px"><b>The carved muscles:</b> `+G.mus.filter(x=>MDEFK[x]).map(x=>`<span style="color:#f5e6c8">●</span> ${MDEFK[x].short}`).join(' · ')+`</div>
+ <div class="ctip" style="margin:8px 0"><b>Your tools</b><br>🔔 25 lb kettlebell · 🏋 2 × 5 lb dumbbells · 🏋 2 × 10 lb dumbbells<br><span style="color:var(--dim)">Load ladder: body weight → 5 lb → 10 lb → kettlebell. Go up one step when you can do all the reps with a slow 3 s lowering. If the form breaks, go back one step. The tool for each move shows below.</span></div>
  <div class="ch3" style="margin:6px 0 4px">2. Choose the stage and play</div><div class="pkrow" style="flex-wrap:wrap;gap:6px">`+CLST.map((s,i)=>`<button class="pk${ex.clsProg&&i===CLS?' on':''}" data-cs="${i}">▶ ${s.ic} ${s.n} · ${Math.round(s.eff*100)}%</button>`).join('')+`</div>`;
- CLST.forEach((s,i)=>{const ms=G.st[i].filter(k=>MOVES[k]);h+=`<div class="ypose" data-cs="${i}"><div><b>${s.ic} ${s.n}</b> <span style="color:var(--dim)">${s.how}</span></div><div class="csub" style="margin:1px 0 0">`+ms.map(k=>{const m=MOVES[k];const n=m.work.filter(x=>CLMARB.has(x)).length;return`<span style="color:${n>=2?'#f5e6c8':'#94a3b8'}">●</span> ${m.name.replace(/ \(.*\)$/,'').replace(/ · .*/,'')}`;}).join(' · ')+`</div></div>`;});
+ CLST.forEach((s,i)=>{const ms=G.st[i].filter(k=>MOVES[k]);h+=`<div class="ypose" data-cs="${i}"><div><b>${s.ic} ${s.n}</b> <span style="color:var(--dim)">${s.how}</span></div><div class="csub" style="margin:1px 0 0">`+ms.map(k=>{const m=MOVES[k];const n=m.work.filter(x=>CLMARB.has(x)).length;const tl=CLTOOLS[clTool(k,i)];return`<span style="color:${n>=2?'#f5e6c8':'#94a3b8'}">●</span> ${m.name.replace(/ \(.*\)$/,'').replace(/ · .*/,'')} <span style="color:var(--dim)">(${tl.ic} ${tl.sh})</span>`;}).join(' · ')+`</div></div>`;});
  h+=`<div class="csub" style="margin-top:8px"><b>Canon proportions</b> · Polykleitos: about 7 heads tall · Leonardo: arm span = height, shoulders = ¼ of the height, head = ⅛, foot = ⅐. The "golden ratio" link to Leonardo is a later myth; his text does not use it.<br><span style="color:#f5e6c8">●</span> a carved muscle of this statue. On the body, these muscles have a marble edge. Build up over weeks: wake → control → strength → statue. Shape comes from training plus low body fat; genetics set the final form. Education only, not medical advice.</div>`;
  O.innerHTML=h;O.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{CLG=b.dataset.cg;renderCLS();});O.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>clsPlay(CLG,+b.dataset.cs));}
 {const _ry3=renderYoga;renderYoga=function(){if(yMode==='cls')return renderCLS();return _ry3();};
