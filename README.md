@@ -6,6 +6,20 @@ A 3D muscle lab that runs in the browser. You watch about 60 muscles on each sid
 
 **Live site:** [stevenwsharp-ctrl.github.io/muscle-lab](https://stevenwsharp-ctrl.github.io/muscle-lab/)
 
+## Anatomy atlas (December 2026)
+
+Open **◎ Anatomy atlas** from the Modes menu or the floating atlas button. It is a dedicated workspace that preserves the original lessons.
+
+- 97 searchable entries: 67 existing movement-model muscles/groups and 30 additional illustrative paths covering individual forearm flexors/extensors, the four-part quadriceps, individual hamstrings, popliteus, deep hip rotators, segmental spinal muscles, and intrinsic foot groups.
+- Filter by region, depth, side, visibility and modeled movement state. Rotate, zoom, isolate, or locate the selected muscle.
+- Switch between anatomy colors, movement states, and action relationships. Select an action to see muscles sharing or opposing that action, potential stabilizers and proposed fascial chain associations.
+- Use the activity picker, playback speed and scrubber to inspect the movement. Compare left and right modeled lengths relative to the neutral schematic pose and the current movement's assigned workers/steadiers.
+- Select **Relation lines** or **Endpoints** to see schematic connections and attachment endpoints. Back to lab restores the original activity and view.
+
+The 30 detail paths are intentionally atlas-only: they use approximate paths on the existing skeleton, not independent activation or force models. This is not an exhaustive atlas of the human body's hundreds of muscles, a validated anatomical mesh, EMG, or a medical assessment. References: [Forearm anatomy](https://www.ncbi.nlm.nih.gov/books/NBK536975/), [Femoral muscles](https://www.ncbi.nlm.nih.gov/books/NBK500008/), [Intrinsic back muscles](https://teachmeanatomy.info/BACK/MUSCLES/INTRINSIC/), [Obturator muscles](https://www.ncbi.nlm.nih.gov/books/NBK589636/), [Foot arches](https://www.ncbi.nlm.nih.gov/books/NBK587361/).
+
+The atlas is implemented in `atlas.js` and `atlas.css` alongside `index.html`. The original lesson engine remains intact.
+
 ## What it does
 
 - **Activities:**
